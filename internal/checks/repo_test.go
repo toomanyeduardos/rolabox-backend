@@ -27,7 +27,7 @@ func readRepo(t *testing.T, keep func(path string) bool) map[string]string {
 		name = filepath.ToSlash(name)
 
 		if entry.IsDir() {
-			// Git's own files, an editor's settings and downloaded tools aren't ours to check.
+			// Git's own files, an editor's settings and built programs aren't ours to check.
 			if name == "bin" || (name != "." && strings.HasPrefix(entry.Name(), ".") && entry.Name() != ".github") {
 				return filepath.SkipDir
 			}

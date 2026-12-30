@@ -25,8 +25,13 @@ listening on it. If another program is using 8080, choose another with `PORT=900
 make check
 ```
 
-This runs everything a pull request must pass: the formatting, the linter, the tests, and the checks
-of the project's own rules. The first run also downloads the linter into `bin/`, which takes longer.
+This checks the formatting, looks for common mistakes, and runs the tests and the checks of the
+project's own rules. The first run takes longer, because Go downloads and builds the linter.
+
+GitHub runs it on every pull request, with two more commands that you can also run:
+
+- `make secrets` looks for passwords and keys in every commit.
+- `make vulnerabilities` looks for known security problems in Go and in the libraries we use.
 
 `make` on its own lists every command.
 
@@ -37,6 +42,8 @@ of the project's own rules. The first run also downloads the linter into `bin/`,
 | `cmd/api` | The program for the public API. It reads the settings, connects the parts and starts |
 | `internal/platform` | What any feature needs to run, such as the web server and its settings |
 | `internal/checks` | Tests of this repo's own rules, such as which package may use which |
+| `tools` | The version of each development tool |
+| `.github` | What GitHub runs on each pull request, and the automatic updates |
 | `docs/adr` | The decisions behind the architecture, and the rules that follow from them |
 | `docs/design` | The plans for the service and for Live Radio |
 
