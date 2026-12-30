@@ -5,9 +5,14 @@
 GOLANGCI_LINT := go tool -modfile=tools/golangci-lint/go.mod golangci-lint
 GITLEAKS := go tool -modfile=tools/gitleaks/go.mod gitleaks
 GOVULNCHECK := go tool -modfile=tools/govulncheck/go.mod govulncheck
+OASDIFF := go tool -modfile=tools/oasdiff/go.mod oasdiff
+
+# The API contract, and the branch whose version of it a change is compared with.
+CONTRACT := api/openapi.yaml
+CONTRACT_BASE := origin/main
 
 .DEFAULT_GOAL := help
-.PHONY: help run check format-check lint test secrets vulnerabilities format
+.PHONY: help run check format-check lint test contract secrets vulnerabilities format
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{ printf "make %-16s %s\n", $$1, $$2 }'
@@ -26,6 +31,18 @@ lint: ## Look for common mistakes
 
 test: ## Run the tests, and the checks of this repo's own rules
 	go test -race ./...
+
+# The comparison starts where this branch left main, so that what main gained since isn't reported as
+# removed. The tool accepts some changes that we don't, such as removing a field that isn't always sent.
+# api/severity.txt has those, one for each line.
+contract: ## Check the API contract, and that a change to it can't break a released app
+	$(OASDIFF) validate --fail-on INFO $(CONTRACT)
+	@base="$$(git merge-base $(CONTRACT_BASE) HEAD)" || exit 1; \
+	if git cat-file -e "$$base:$(CONTRACT)" 2>/dev/null; then \
+		$(OASDIFF) breaking --fail-on WARN --severity-levels api/severity.txt "$$base:$(CONTRACT)" $(CONTRACT); \
+	else \
+		echo "$(CONTRACT_BASE) has no contract yet, so there is nothing to compare with"; \
+	fi
 
 # -m includes merge commits, which gitleaks leaves out by default.
 secrets: ## Look for passwords and keys in every commit

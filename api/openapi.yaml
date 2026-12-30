@@ -1,0 +1,432 @@
+# The contract between this service and the apps that use it. The rules for changing it are in
+# docs/adr/002-api-contract.md. `make contract` checks this file, and that a change to it can't break a
+# released app.
+openapi: 3.0.3
+
+info:
+  title: Rolabox API
+  version: 1.0.0
+  description: |
+    The public API of the Rolabox backend.
+
+    **What an app must do, so that this API can grow:**
+
+    - Ignore any field that it doesn't know.
+    - Accept a value that it doesn't know in a text field, such as a new `codec`.
+    - Keep its last good copy of each answer, and use it for any error, including one that isn't listed
+      here. The host in front of this service can answer by itself, in a format of its own.
+
+    A field that has no value is left out. It is never `null`.
+
+    Dates and times follow RFC 3339, and times are in UTC.
+
+servers:
+  - url: http://localhost:8080
+    description: A developer's computer
+
+security:
+  - apiKey: []
+
+tags:
+  - name: service
+    description: The service itself
+  - name: radio
+    description: Live Radio
+
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags: [service]
+      summary: Says that the service is up
+      description: Needs no key, and checks nothing else, such as the database.
+      security: []
+      responses:
+        '200':
+          description: The service is up.
+          headers:
+            Cache-Control:
+              description: Always `no-store`, so that an old answer is never used.
+              schema:
+                type: string
+              example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /v1/radio/places:
+    get:
+      operationId: getRadioPlaces
+      tags: [radio]
+      summary: The countries and regions that have stations
+      description: The countries that are on, and their regions, for the app's picker.
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: The countries, in the order to show them.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Places'
+              examples:
+                us:
+                  summary: Only the US is on
+                  value:
+                    countries:
+                      - code: US
+                        name: United States
+                        regions:
+                          - code: US-UT
+                            name: Utah
+                noRegions:
+                  summary: A made-up country with no regions
+                  value:
+                    countries:
+                      - code: XX
+                        name: Example Country
+                        regions: []
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /v1/radio/stations:
+    get:
+      operationId: getRadioStations
+      tags: [radio]
+      summary: The stations of one region
+      description: The whole list for a region, or for a country that has no regions.
+      parameters:
+        - name: country
+          in: query
+          required: true
+          description: The country's ISO 3166-1 code, as in `/v1/radio/places`.
+          schema:
+            type: string
+          example: US
+        - name: region
+          in: query
+          required: false
+          description: |
+            The region's ISO 3166-2 code, as in `/v1/radio/places`. It is required for a country that has
+            regions, and left out for one that doesn't.
+          schema:
+            type: string
+          example: US-UT
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: The stations, in the order to show them.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StationList'
+              examples:
+                region:
+                  summary: A region
+                  value:
+                    country: US
+                    region: US-UT
+                    updatedAt: '2027-01-01T06:00:00Z'
+                    stations:
+                      - id: st_01example
+                        name: Example FM 100.1
+                        streamUrl: https://stream.example.com/live
+                        codec: AAC
+                        bitrateKbps: 96
+                      - id: st_03example
+                        name: Example AM 1280
+                        streamUrl: https://stream.example.com/am
+                noRegions:
+                  summary: A made-up country with no regions
+                  value:
+                    country: XX
+                    updatedAt: '2027-01-01T06:00:00Z'
+                    stations: []
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          description: "`country` is missing, or `region` is missing for a country that has regions."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                title: Bad Request
+                status: 400
+                detail: region is required for the country US
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: The country or region is unknown, or the country is off.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                title: Not Found
+                status: 404
+                detail: there is no region US-ZZ
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /v1/radio/removed:
+    get:
+      operationId: getRemovedRadioStations
+      tags: [radio]
+      summary: The stations that are removed now
+      description: |
+        The app hides these from Favorites, which keep their own copy of a stream. It doesn't delete them:
+        a station that is no longer in this list has come back.
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: The removed stations of every country.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RemovedStationList'
+              example:
+                updatedAt: '2027-01-01T06:00:00Z'
+                stations:
+                  - id: st_02example
+                    removedBy: rolabox
+                    removedAt: '2026-12-28'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+      description: Identifies an approved app, never a person. It is never sent in the URL.
+
+  parameters:
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      description: The `ETag` of the copy that the app has. If it is still current, the answer is a `304`.
+      schema:
+        type: string
+      example: '"3f2a9c"'
+
+  headers:
+    ETag:
+      description: Identifies this version of the answer. The app sends it back in `If-None-Match`.
+      schema:
+        type: string
+      example: '"3f2a9c"'
+    CacheControl:
+      description: |
+        How long, in seconds, the app can use its copy before asking again. The service decides it, so it
+        can change at any time.
+      schema:
+        type: string
+      example: private, max-age=604800
+    RetryAfter:
+      description: How many seconds to wait before asking again.
+      schema:
+        type: integer
+      example: 30
+
+  responses:
+    NotModified:
+      description: The app's copy is still current. There is no body.
+      headers:
+        ETag:
+          $ref: '#/components/headers/ETag'
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+    Unauthorized:
+      description: The key is missing, unknown or switched off. The answer doesn't say which.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            title: Unauthorized
+            status: 401
+            detail: a valid X-Api-Key header is required
+    TooManyRequests:
+      description: The app is over its request limit.
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            title: Too Many Requests
+            status: 429
+            detail: try again in 30 seconds
+    InternalError:
+      description: Something failed in the service.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            title: Internal Server Error
+            status: 500
+
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          description: Always `ok`.
+
+    Places:
+      type: object
+      required: [countries]
+      properties:
+        countries:
+          type: array
+          items:
+            $ref: '#/components/schemas/Country'
+
+    Country:
+      type: object
+      required: [code, name, regions]
+      properties:
+        code:
+          type: string
+          description: ISO 3166-1, such as `US`.
+        name:
+          type: string
+        regions:
+          type: array
+          description: Empty for a country with a single list.
+          items:
+            $ref: '#/components/schemas/Region'
+
+    Region:
+      type: object
+      required: [code, name]
+      properties:
+        code:
+          type: string
+          description: ISO 3166-2, such as `US-UT`.
+        name:
+          type: string
+
+    StationList:
+      type: object
+      required: [country, updatedAt, stations]
+      properties:
+        country:
+          type: string
+          description: ISO 3166-1, such as `US`.
+        region:
+          type: string
+          description: ISO 3166-2, such as `US-UT`. Left out for a country with no regions.
+        updatedAt:
+          type: string
+          format: date-time
+          description: When this list last changed.
+        stations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Station'
+
+    Station:
+      type: object
+      required: [id, name, streamUrl]
+      properties:
+        id:
+          type: string
+          description: Ours, and permanent. Favorites refer to it.
+        name:
+          type: string
+        streamUrl:
+          type: string
+          format: uri
+          description: The station's own stream, always HTTPS.
+        codec:
+          type: string
+          description: The stream's audio format, such as `AAC` or `MP3`. Left out when unknown.
+        bitrateKbps:
+          type: integer
+          description: Left out when unknown.
+
+    RemovedStationList:
+      type: object
+      required: [updatedAt, stations]
+      properties:
+        updatedAt:
+          type: string
+          format: date-time
+          description: When this list last changed.
+        stations:
+          type: array
+          items:
+            $ref: '#/components/schemas/RemovedStation'
+
+    RemovedStation:
+      type: object
+      required: [id, removedBy, removedAt]
+      properties:
+        id:
+          type: string
+        removedBy:
+          type: string
+          description: |
+            `source` when the station died or left the directory, and `rolabox` when we removed it.
+        removedAt:
+          type: string
+          format: date
+
+    Problem:
+      type: object
+      description: An error, in the format of RFC 9457.
+      required: [title, status]
+      properties:
+        title:
+          type: string
+          description: The name of the status.
+        status:
+          type: integer
+          description: The same as the response's status code.
+        detail:
+          type: string
+          description: What went wrong this time, for a developer to read. It isn't text to show to a user.

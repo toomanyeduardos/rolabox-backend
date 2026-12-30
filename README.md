@@ -28,8 +28,9 @@ make check
 This checks the formatting, looks for common mistakes, and runs the tests and the checks of the
 project's own rules. The first run takes longer, because Go downloads and builds the linter.
 
-GitHub runs it on every pull request, with two more commands that you can also run:
+GitHub runs it on every pull request, with three more commands that you can also run:
 
+- `make contract` checks the API contract, and that a change to it can't break a released app.
 - `make secrets` looks for passwords and keys in every commit.
 - `make vulnerabilities` looks for known security problems in Go and in the libraries we use.
 
@@ -39,6 +40,7 @@ GitHub runs it on every pull request, with two more commands that you can also r
 
 | Folder | What it is |
 | --- | --- |
+| `api` | The contract between the service and the apps, as an OpenAPI file |
 | `cmd/api` | The program for the public API. It reads the settings, connects the parts and starts |
 | `internal/platform` | What any feature needs to run, such as the web server and its settings |
 | `internal/radio` | Live Radio. So far, the rules that clean the list of stations |
