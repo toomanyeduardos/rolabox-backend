@@ -13,31 +13,77 @@ import (
 func US() Country {
 	return Country{
 		Code:       "US",
+		Name:       "United States",
+		Regions:    usStates,
 		region:     usState,
 		isLocal:    usIsLocal,
 		identities: usIdentities,
 	}
 }
 
-// usStates has the ISO 3166-2 code of each state, by its name in lower case.
-var usStates = map[string]string{
-	"alabama": "US-AL", "alaska": "US-AK", "arizona": "US-AZ", "arkansas": "US-AR", "california": "US-CA",
-	"colorado": "US-CO", "connecticut": "US-CT", "delaware": "US-DE", "district of columbia": "US-DC",
-	"florida": "US-FL", "georgia": "US-GA", "hawaii": "US-HI", "idaho": "US-ID", "illinois": "US-IL",
-	"indiana": "US-IN", "iowa": "US-IA", "kansas": "US-KS", "kentucky": "US-KY", "louisiana": "US-LA",
-	"maine": "US-ME", "maryland": "US-MD", "massachusetts": "US-MA", "michigan": "US-MI",
-	"minnesota": "US-MN", "mississippi": "US-MS", "missouri": "US-MO", "montana": "US-MT",
-	"nebraska": "US-NE", "nevada": "US-NV", "new hampshire": "US-NH", "new jersey": "US-NJ",
-	"new mexico": "US-NM", "new york": "US-NY", "north carolina": "US-NC", "north dakota": "US-ND",
-	"ohio": "US-OH", "oklahoma": "US-OK", "oregon": "US-OR", "pennsylvania": "US-PA",
-	"rhode island": "US-RI", "south carolina": "US-SC", "south dakota": "US-SD", "tennessee": "US-TN",
-	"texas": "US-TX", "utah": "US-UT", "vermont": "US-VT", "virginia": "US-VA", "washington": "US-WA",
-	"west virginia": "US-WV", "wisconsin": "US-WI", "wyoming": "US-WY",
+// usStates are the 50 states and the District of Columbia, by name.
+var usStates = []Region{
+	{"US-AL", "Alabama"},
+	{"US-AK", "Alaska"},
+	{"US-AZ", "Arizona"},
+	{"US-AR", "Arkansas"},
+	{"US-CA", "California"},
+	{"US-CO", "Colorado"},
+	{"US-CT", "Connecticut"},
+	{"US-DE", "Delaware"},
+	{"US-DC", "District of Columbia"},
+	{"US-FL", "Florida"},
+	{"US-GA", "Georgia"},
+	{"US-HI", "Hawaii"},
+	{"US-ID", "Idaho"},
+	{"US-IL", "Illinois"},
+	{"US-IN", "Indiana"},
+	{"US-IA", "Iowa"},
+	{"US-KS", "Kansas"},
+	{"US-KY", "Kentucky"},
+	{"US-LA", "Louisiana"},
+	{"US-ME", "Maine"},
+	{"US-MD", "Maryland"},
+	{"US-MA", "Massachusetts"},
+	{"US-MI", "Michigan"},
+	{"US-MN", "Minnesota"},
+	{"US-MS", "Mississippi"},
+	{"US-MO", "Missouri"},
+	{"US-MT", "Montana"},
+	{"US-NE", "Nebraska"},
+	{"US-NV", "Nevada"},
+	{"US-NH", "New Hampshire"},
+	{"US-NJ", "New Jersey"},
+	{"US-NM", "New Mexico"},
+	{"US-NY", "New York"},
+	{"US-NC", "North Carolina"},
+	{"US-ND", "North Dakota"},
+	{"US-OH", "Ohio"},
+	{"US-OK", "Oklahoma"},
+	{"US-OR", "Oregon"},
+	{"US-PA", "Pennsylvania"},
+	{"US-RI", "Rhode Island"},
+	{"US-SC", "South Carolina"},
+	{"US-SD", "South Dakota"},
+	{"US-TN", "Tennessee"},
+	{"US-TX", "Texas"},
+	{"US-UT", "Utah"},
+	{"US-VT", "Vermont"},
+	{"US-VA", "Virginia"},
+	{"US-WA", "Washington"},
+	{"US-WV", "West Virginia"},
+	{"US-WI", "Wisconsin"},
+	{"US-WY", "Wyoming"},
 }
 
 func usState(station DirectoryStation) (string, bool) {
-	code, ok := usStates[strings.ToLower(strings.TrimSpace(station.State))]
-	return code, ok
+	name := strings.TrimSpace(station.State)
+	for _, state := range usStates {
+		if strings.EqualFold(state.Name, name) {
+			return state.Code, true
+		}
+	}
+	return "", false
 }
 
 // Companies that rent a stream to anyone. AM and FM stations use them too, but most of what they carry

@@ -6,6 +6,8 @@
 - **Reviewers:** AI-assisted review
 - **Revised 2026-12-29:** Rule 4 is now `[enforced]`. BE_INFRA/05 added API keys, and the details of the
   request limit.
+- **Revised 2026-12-29:** Rule 3 is now `[enforced]`. BE_RADIO/02 added its test, and the router's errors now
+  follow the format.
 
 ## Context
 
@@ -108,7 +110,11 @@ Three checks, for three ways to break the contract:
 | A change breaks a released app | `make contract` compares the file with the one on `main` |
 | The code doesn't do what the file says | Tests compare the real answers with the file |
 
-The first two use [`oasdiff`](https://github.com/oasdiff/oasdiff), and run on every pull request. By
+The tests read the file with [`kin-openapi`](https://github.com/getkin/kin-openapi), a library that only test
+files import, so it isn't part of the deployed program. They also fail on a field that the code sends and
+the file doesn't have.
+
+The other two use [`oasdiff`](https://github.com/oasdiff/oasdiff), and run on every pull request. By
 default it accepts removing a field that isn't always sent, or anything marked as deprecated first. An old
 app can depend on both, so [`api/severity.txt`](../../api/severity.txt) makes them fail.
 
@@ -140,7 +146,7 @@ app can depend on both, so [`api/severity.txt`](../../api/severity.txt) makes th
 - A mistake in a field's name stays until `/v2`, so names deserve care in review.
 - Every change to an endpoint is made in two places, the file and the code.
 - The check can't see a change of meaning, such as `bitrateKbps` in another unit. That is for review.
-- Go's router answers an unknown path in plain text. The service has to change that to follow the format.
+- Go's router answers an unknown path in plain text, so the service has a little code that replaces it.
 - An error from the host, such as when the spend cap pauses the service, doesn't have our format.
 
 ## Rules
@@ -149,7 +155,7 @@ app can depend on both, so [`api/severity.txt`](../../api/severity.txt) makes th
 2. `[enforced]` A change to the contract doesn't break a released app: within `/v1`, nothing is removed,
    renamed, given another type or newly required. Until the first app is released, the developer can
    accept a break, with the reason in the pull request.
-3. `[planned: BE_RADIO/02]` Every answer of the service matches the contract.
+3. `[enforced]` Every answer of the service matches the contract.
 4. `[enforced]` Every path needs an API key, except those listed as open. Only `/health` is.
 5. `[convention]` A key is never in a URL, a log or this repo, and only its hash is stored.
 6. `[convention]` The contract changes before the code, or in the same pull request.
@@ -164,6 +170,6 @@ app can depend on both, so [`api/severity.txt`](../../api/severity.txt) makes th
 | Rules | Check |
 | --- | --- |
 | 1 and 2 | `make contract`, which GitHub runs on every pull request. It compares with the version where the branch left `main` |
-| 3 | A test of each endpoint compares its answers, errors included, with the contract |
+| 3 | A test in `cmd/api` compares the answers of every path in the contract, errors included, with it. A `500` is only tested in the feature, because nothing real makes one happen |
 | 4 | A test in `cmd/api` asks for every path of the contract without a key, and expects a `401` from all but `/health` |
 | 5 to 11 | Review |

@@ -1,6 +1,7 @@
 package radio
 
 import (
+	"bytes"
 	"flag"
 	"fmt"
 	"os"
@@ -44,13 +45,7 @@ func TestReports(t *testing.T) {
 func readSample(t *testing.T) []DirectoryStation {
 	t.Helper()
 
-	file, err := os.Open(filepath.Join("testdata", "us-sample.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer func() { _ = file.Close() }()
-
-	stations, err := ReadDirectory(file)
+	stations, err := ReadDirectory(bytes.NewReader(usSample))
 	if err != nil {
 		t.Fatal(err)
 	}
