@@ -66,7 +66,7 @@ flowchart LR
     station[Station's own stream] -->|audio| app
 ```
 
-All of it is in the `radio` module, with its own Postgres schema.
+All of it is in the `radio` package, with its own Postgres schema.
 
 **Alternative considered: the app reading the directory directly.** It needs no backend, but there
 would be no way to hide or fix a station, and every phone would depend on the directory being up.

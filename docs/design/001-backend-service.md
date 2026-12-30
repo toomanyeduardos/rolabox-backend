@@ -3,6 +3,8 @@
 - **Status:** Approved
 - **Date:** 2026-12-23
 - **Author:** Eduardo Flores, written with an AI assistant
+- **Revised 2026-12-29:** Go and its standard library, instead of Kotlin and Ktor. The reasons are in
+  [ADR-001](../adr/001-go-and-packages.md).
 
 This is a plan, not permanent documentation. As each stage is built, its lasting decisions move to
 an ADR, a feature doc or the API contract (see [Where decisions go](#where-decisions-go)).
@@ -58,33 +60,35 @@ and deployments with no benefit. The boundaries are inside the code instead.
 
 | Part | Choice | Why |
 | --- | --- | --- |
-| Language and framework | Kotlin and Ktor | The same language as the app |
+| Language and framework | Go, with its standard library | Starts quickly, uses little memory, and is widely used for services like this |
 | Hosting | Google Cloud Run | Runs a standard container and scales to zero |
 | Database | Postgres on Neon | Standard Postgres with a free plan |
 | Admin login | Identity-Aware Proxy | Google handles the login, before a request reaches our code |
 | Infrastructure | Terraform | Cloud setup is reviewed and repeatable |
 | Delivery | GitHub Actions | Tests, builds and deploys from the repo |
 
-### Modules
+### Packages
 
 ```mermaid
 flowchart LR
-    app[app] --> radio[radio]
-    app -.->|later| podcasts[podcasts]
-    app --> platform[platform]
+    cmd["cmd: one program per role"] --> radio[radio]
+    cmd -.->|later| podcasts[podcasts]
+    cmd --> platform[platform]
     radio --> platform
     podcasts -.-> platform
 ```
 
-- **`app`** starts each role and connects the modules.
+- **`cmd`** has a small program for each role, which connects the parts and starts.
 - **`radio`**, and later `podcasts`, each hold one feature.
 - **`platform`** holds configuration, the database connection, logging, errors, API keys, request
   limits, admin login and the audit log.
 
-The rules, checked by the build:
+The rules, checked by tests:
 
 - A feature never uses another feature's code or tables.
 - `platform` never depends on a feature, and knows nothing about stations or episodes.
+
+[ADR-001](../adr/001-go-and-packages.md) has the full layout and rules.
 
 Each feature has its own part of everything: its paths (`/v1/radio/...`), its Postgres schema, its
 jobs, and its section of the admin site.
@@ -106,8 +110,8 @@ easier with [our own domain](#open-questions).
   free CPU limit is too small to process radio's whole directory in one request.
 - **Firestore.** Already used by the app, but the app makes no Firebase requests for signed-out
   users, and these features must work for them.
-- **Spring Boot.** More common in company backends. Ktor is smaller and has less hidden behavior,
-  which suits a first service whose every part should be explainable.
+- **Other languages and frameworks,** including Kotlin with Ktor, the first plan. They are compared in
+  [ADR-001](../adr/001-go-and-packages.md#alternatives-considered).
 
 ## Public API
 
@@ -197,7 +201,7 @@ Expected: **$0 a month at launch.** Each feature's design doc estimates its own 
   service, and apps then use what they saved.
 - **A $0 cap isn't practical.** The cap counts usage at list price, before the free allowance.
 - **Instances are limited** to a small maximum. The service scales to zero, so the first request
-  after a quiet period can take a few seconds.
+  after a quiet period is slower.
 - **Neon's free plan doesn't bill overages.**
 
 ## Testing
@@ -208,7 +212,7 @@ adds its own.
 | Test | What it proves | From stage |
 | --- | --- | --- |
 | API | Each endpoint returns the right data and errors | 2 |
-| Module rules | Features don't use each other, and the platform doesn't use features | 3 |
+| Package rules | Features don't use each other, and the platform doesn't use features | 2 |
 | Contract | A change can't break a released app | 3 |
 | API key | Requests with a missing, unknown or switched-off key are refused, and limits apply | 3 |
 | Smoke | A new deployment responds | 4 |
@@ -228,7 +232,7 @@ working.
 | Stage | Done when | New accounts or tools |
 | --- | --- | --- |
 | 1. Repo | Both design docs are approved and committed | None |
-| 2. Run locally | `localhost:8080/health` answers in a browser | None |
+| 2. Run locally | `localhost:8080/health` answers in a browser | Go, golangci-lint |
 | 3. First endpoint | Utah's stations are served from a saved sample to a request with a key, the cleanup rules are tuned, and CI runs the tests | None |
 | 4. Staging | The same endpoint answers on a public URL, deployed by GitHub Actions | Google Cloud, Terraform, Docker |
 | 5. Database | Stations are read from Postgres | Neon |
@@ -244,7 +248,7 @@ An ADR is written just before the stage that builds on it. Each feature's design
 
 | Decision | Permanent home | Before stage |
 | --- | --- | --- |
-| How ADRs work, Kotlin, Ktor and module rules | ADR in this repo | 2 |
+| How ADRs work, Go and package rules | ADR in this repo | 2 |
 | API contract, API keys, versioning and testing | ADR in this repo, and the OpenAPI file | 3 |
 | Hosting, environments, secrets and cost limits | ADR in this repo | 4 |
 | Database schemas and migrations | ADR in this repo | 5 |
