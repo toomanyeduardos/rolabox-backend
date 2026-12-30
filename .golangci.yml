@@ -1,0 +1,34 @@
+# The linters that `make check` runs. Each finds a kind of mistake that the compiler allows.
+version: "2"
+
+linters:
+  default: standard # errors that are ignored, code that is never used, and common mistakes
+  enable:
+    - bodyclose # responses that are never closed
+    - contextcheck # work that can't be cancelled when its request is
+    - errorlint # errors compared in a way that breaks once they are wrapped
+    - gosec # common security mistakes
+    - misspell
+    - noctx # network calls with no way to cancel them
+    - revive # Go's usual style, such as comments on what a package offers
+    - sloglint # log lines with badly formed fields
+    - unconvert
+    - unparam
+  settings:
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+        - name: var-naming
+        - name: error-naming
+        - name: error-return
+        - name: error-strings
+        - name: indent-error-flow
+        - name: context-as-argument
+        - name: receiver-naming
+        - name: unused-parameter
+  exclusions:
+    rules:
+      # Tests read this repo's own files.
+      - path: _test\.go
+        linters: [gosec]

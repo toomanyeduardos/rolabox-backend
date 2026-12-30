@@ -4,6 +4,7 @@
 - **Date:** 2026-12-29
 - **Author:** Eduardo Flores
 - **Reviewers:** AI-assisted review
+- **Revised 2026-12-29:** Rules 1 to 3 are now `[enforced]`. BE_INFRA/02 added their check.
 
 ## Context
 
@@ -155,10 +156,10 @@ We write Go the way Go developers do, not Kotlin in Go's syntax. In particular:
 
 ## Rules
 
-1. `[planned: BE_INFRA/02]` `internal/platform` imports no other package of this repo outside itself.
-2. `[planned: BE_INFRA/02]` A feature imports no package of this repo except its own and those in
+1. `[enforced]` `internal/platform` imports no other package of this repo outside itself.
+2. `[enforced]` A feature imports no package of this repo except its own and those in
    `internal/platform`.
-3. `[planned: BE_INFRA/02]` Nothing imports a package in `cmd/`.
+3. `[enforced]` Nothing imports a package in `cmd/`.
 4. `[planned: stage 5]` A feature reads and writes only the tables in its own Postgres schema.
 5. `[convention]` `internal/platform` holds nothing about any feature's content. It never mentions
    stations or episodes.
