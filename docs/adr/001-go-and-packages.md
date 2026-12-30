@@ -4,7 +4,8 @@
 - **Date:** 2026-12-29
 - **Author:** Eduardo Flores
 - **Reviewers:** AI-assisted review
-- **Revised 2026-12-29:** Rules 1 to 3 are now `[enforced]`. BE_INFRA/02 added their check.
+- **Revised 2026-12-29:** Rules 1 to 3 are now `[enforced]`. BE_INFRA/02 added their check. Tool
+  versions are fixed in `tools/`, where Dependabot can update them.
 
 ## Context
 
@@ -50,6 +51,7 @@ internal/
   platform/    what any feature needs to run
   radio/       the Live Radio feature
   checks/      tests of this repo's own rules
+tools/         the version of each development tool
 ```
 
 Each folder is created when something needs it, not before. The first is `cmd/api`.
@@ -117,8 +119,13 @@ We write Go the way Go developers do, not Kotlin in Go's syntax. In particular:
 
 ### Tools
 
-`make check` runs everything a pull request must pass: formatting (`gofmt`), the linters
-(`golangci-lint`), and the tests with Go's race detector. The Go version is fixed in `go.mod`.
+`make check` checks the formatting (`gofmt`), and runs the linters (`golangci-lint`) and the tests,
+with Go's race detector. Two more commands look for secrets
+(`gitleaks`) and for known security problems (`govulncheck`). GitHub runs all of them on every pull
+request.
+
+The Go version is fixed in `go.mod`. Each tool's version is fixed in a small `go.mod` of its own in
+`tools/`, so that tools don't affect each other or the service.
 
 ## Alternatives considered
 
