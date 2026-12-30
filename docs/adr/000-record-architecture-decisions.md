@@ -4,6 +4,7 @@
 - **Date:** 2026-12-29
 - **Author:** Eduardo Flores
 - **Reviewers:** AI-assisted review
+- **Revised 2026-12-29:** Rules 5 to 7 are now `[enforced]`. BE_INFRA/02 added their checks.
 
 ## Context
 
@@ -93,13 +94,13 @@ means one of those says so, as in "the app's ADR-001".
 3. `[convention]` A new ADR is written only for a new area that no ADR covers.
 4. `[convention]` Every rule has one of the three tags, and a `[planned]` rule names the ticket or
    stage that will enforce it.
-5. `[planned: BE_INFRA/02]` Every ADR is listed in the [index](README.md) with its current status.
-6. `[planned: BE_INFRA/02]` There are at most 12 ADRs. Raising the cap is a revision of this ADR.
-7. `[planned: BE_INFRA/02]` Every `ADR-NNN rule N` cited in this repo names an ADR that exists, and a
+5. `[enforced]` Every ADR is listed in the [index](README.md) with its current status.
+6. `[enforced]` There are at most 12 ADRs. Raising the cap is a revision of this ADR.
+7. `[enforced]` Every `ADR-NNN rule N` cited in this repo names an ADR that exists, and a
    rule in it that isn't removed.
 8. `[convention]` Code cites an ADR rule only in a check's message, in a test of that check, or where
    it makes an exception to the rule. Other comments explain in their own words.
 
-**How they are checked.** Rules 5 to 7 will be tests in `internal/checks`, which `make check` runs. They
-do the same as `checkAdrs` in the app's repo. Rules 1 to 4 and 8 need judgment, so they are for
+**How they are checked.** Rules 5 to 7 are tests in `internal/checks`, which `make check` runs. They do
+the same as `checkAdrs` in the app's repo. Rules 1 to 4 and 8 need judgment, so they are for
 review.

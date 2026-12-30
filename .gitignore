@@ -1,0 +1,11 @@
+# Tools that the Makefile downloads
+/bin/
+
+# Settings and secrets of one computer
+.env
+.env.*
+
+# Editors and macOS
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,59 @@
+# Rolabox backend
+
+The backend service for Rolabox, an Android music and podcast player with a click wheel. Its first
+feature will be **Live Radio**: a clean list of local US radio stations for the app to play.
+
+It is at an early stage. Today it runs on a developer's computer and answers one path, `/health`.
+
+## Run it
+
+You need [Go](https://go.dev/doc/install) and `make`, which macOS includes with Apple's command line
+tools. On a Mac with Homebrew, `brew install go` installs Go.
+
+```bash
+make run
+```
+
+Open <http://localhost:8080/health>. It answers `{"status":"ok"}`. Press Ctrl+C to stop the server.
+
+`localhost` means this computer, and `8080` is the port, a number that tells apart the programs
+listening on it. If another program is using 8080, choose another with `PORT=9000 make run`.
+
+## Check it
+
+```bash
+make check
+```
+
+This runs everything a pull request must pass: the formatting, the linter, the tests, and the checks
+of the project's own rules. The first run also downloads the linter into `bin/`, which takes longer.
+
+`make` on its own lists every command.
+
+## What is where
+
+| Folder | What it is |
+| --- | --- |
+| `cmd/api` | The program for the public API. It reads the settings, connects the parts and starts |
+| `internal/platform` | What any feature needs to run, such as the web server and its settings |
+| `internal/checks` | Tests of this repo's own rules, such as which package may use which |
+| `docs/adr` | The decisions behind the architecture, and the rules that follow from them |
+| `docs/design` | The plans for the service and for Live Radio |
+
+Features will be folders in `internal/`, next to `platform`.
+
+## If you are new to Go
+
+- A **package** is a folder of code. A **module** is the whole project, described in `go.mod`.
+- A name that starts with a capital letter can be used from other packages. The rest are private.
+- Code in `internal/` can't be used by other projects.
+- Tests are in files that end in `_test.go`, next to the code they test.
+- Functions return errors as values, so `if err != nil` is where a failure is handled.
+
+[A Tour of Go](https://go.dev/tour/) teaches the language in the browser.
+
+## How it is built
+
+The design and the decisions are the developer's, written and built with an AI assistant. Start with the
+[design of the service](docs/design/001-backend-service.md), then the
+[architecture decisions](docs/adr/README.md).
