@@ -13,5 +13,5 @@ func Handle(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 
 	// Writing fails only when the client has gone, and then there is nobody to tell.
-	_, _ = io.WriteString(w, `{"status":"ok"}`+"\n")
+	_, _ = io.WriteString(w, `{"status":"broken"}`+"\n")
 }
