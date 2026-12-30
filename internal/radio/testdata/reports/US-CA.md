@@ -1,0 +1,1068 @@
+# US-CA
+
+Written by `go test ./internal/radio -update`, from the saved sample.
+
+1041 stations listed, 224 kept, 817 dropped.
+
+| Rule | Dropped | Left |
+| --- | --- | --- |
+| working | 9 | 1032 |
+| https | 188 | 844 |
+| local | 588 | 256 |
+| duplicate | 32 | 224 |
+
+## Kept (224)
+
+- 88.5 KQED: call sign KQED, frequency 88.5
+- Power 106 (KPWR FM): call sign KPWR
+- 102.7 KIIS-FM: call sign KIIS, frequency 102.7
+- KVTO AM1400 FM93.7 旧金山湾区中文电台: call sign KVTO, frequency 93.7
+- Classical California KDFC AAC: call sign KDFC
+- KCRW Live 89.9 FM (AAC): call sign KCRW, frequency 89.9
+- KPFA: call sign KPFA
+- KALX 90.7FM Berkeley: call sign KALX, frequency 90.7
+- KSDS JAZZ 88.3 FM: call sign KSDS, frequency 88.3
+- KJazz 88.1 KKJZ: call sign KKJZ, frequency 88.1
+- 93.5 KDAY - Hip-Hop Back in the Day: call sign KDAY, frequency 93.5
+- 99.1 KISS FM - KJNY: call sign KJNY, frequency 99.1
+- KRRL Real 92.3: call sign KRRL, frequency 92.3
+- 106.7 KROQ: call sign KROQ, frequency 106.7
+- KPBS: call sign KPBS
+- KOGO AM 600: call sign KOGO, frequency 600
+- Classical KUSC: call sign KUSC
+- 104.3 The Hippo: call sign KHIP, frequency 104.3
+- 93.7 The River Sacramento KYRV: call sign KYRV, frequency 93.7
+- Sports 1140 KHTK: call sign KHTK, frequency 1140
+- 100.7 Big FM: call sign KFBG, frequency 100.7
+- 91.9 KSPB Stevenson Pebble Beach: call sign KSPB, frequency 91.9
+- KCSM: call sign KCSM
+- 670AM KIRN: call sign KIRN, frequency 670
+- 93.1 KFBK 1530AM: call sign KFBK, frequency 93.1
+- Bloomberg 960: frequency 960
+- KCHUNG Radio 1630 AM: frequency 1630
+- ROCK 105.3: frequency 105.3
+- KCXU-LP 92.7 San Jose, California: call sign KCXU, frequency 92.7
+- KXBX-FM 98.3: call sign KXBX, frequency 98.3
+- MRBI - KAZN 1300 AM: call sign KAZN, frequency 1300
+- HITZ 104.9: call sign KCRZ, frequency 104.9
+- ALT 98.7: frequency 98.7
+- Classic 1260 KYA: call sign KYA, frequency 1260
+- KLBP-LP 99.1 Long Beach, California: call sign KLBP, frequency 99.1
+- KNBR The Sports Leader 680 AM: call sign KNBR, frequency 680
+- KPCC: call sign KPCC
+- KSVG - Savage Radio: call sign KSVG
+- KVHH-LP 107.3 "Christian Hits FM" Turlock, California: call sign KVHH, frequency 107.3
+- KZSX-LP "X95.7" Cherry Valley, California: call sign KZSX, frequency 95.7
+- KIND-LP 94.1 "Radio Indigena" Oxnard, California: call sign KIND, frequency 94.1
+- KTGY-LP 107.9 "Monarch Radio" Nipomo, California: call sign KTGY, frequency 107.9
+- KLIE-LP 90.1 "Radio Suerte" Fountain Valley, California: call sign KLIE, frequency 90.1
+- Cali 93.9: frequency 93.9
+- 97.9 La Raza: frequency 97.9
+- Bolly 92.3 FM: frequency 92.3
+- KALW: call sign KALW
+- KMIO-LP 92.7 "My Kool FM" Oakhurst, California: call sign KMIO, frequency 92.7
+- KCSN The SoCal Sound 88.5 FM: call sign KCSN, frequency 88.5
+- KHSU: call sign KHSU
+- 100.3 La Ley: call sign KRQK, frequency 100.3
+- Q 103.3 - Rockin' the Temecula Valley!: frequency 103.3
+- 101.5 KGB: call sign KGB, frequency 101.5
+- Real Talk 910: frequency 910
+- KUCI 88.9 FM: call sign KUCI, frequency 88.9
+- 96.9 The Oasis: frequency 96.9
+- KOWS-LP 92.5 Occidental, California: call sign KOWS, frequency 92.5
+- 100.9 NRG: frequency 100.9
+- 93.3 La Raza: frequency 93.3
+- ESPN 92.7 / 1340: call sign KATA, frequency 92.7
+- KFJC 89.7 FM: call sign KFJC, frequency 89.7
+- KSSU: call sign KSSU
+- KUSF-LP 96.1 University of San Francisco, California: call sign KUSF, frequency 96.1
+- Radio Lake Tahoe - KRLT 93.9: call sign KRLT, frequency 93.9
+- The Jukebox: call sign KEJB
+- 101.7 KKIQ: call sign KKIQ, frequency 101.7
+- ESPN Los Angeles: call sign KSPN
+- José 97.5 y 107.1: frequency 97.5
+- KGAY 106.5 Radio Palm Springs, Pride of the Valley: call sign KGAY, frequency 106.5
+- Spirit Radio: call sign KDUV
+- 101.5 Big FM: call sign KGFM, frequency 101.5
+- 99.7 Classic Rock: call sign KIOO, frequency 99.7
+- ESPN Bakersfield: call sign KGEO
+- 99.1 The Ranch: call sign KWSV, frequency 99.1
+- 92.5 The Breeze: frequency 92.5
+- AM 1360 The Patriot: frequency 1360
+- Star 94.1: frequency 94.1
+- KDEE-LP 97.9 Sacramento, California: call sign KDEE, frequency 97.9
+- 101.3/1043.9 Katy FM - Temecula, CA: call sign KATY, frequency 101.3
+- 101.5 KAMB Celebration Radio: call sign KAMB, frequency 101.5
+- 104.7 KDUK FM: call sign KDUK, frequency 104.7
+- Big Red Country: call sign KRED
+- KCBX San Luis Obispo, CA: call sign KCBX
+- KCLA-LP 100.7 San Pedro, California: call sign KCLA, frequency 100.7
+- KEUL 106.9 "The Soul Of Sacramento" Sacramento, California: call sign KEUL, frequency 106.9
+- KPBJ-LP 95.9 Shadow Hills-Sun Valley, California: call sign KPBJ, frequency 95.9
+- KPFK 90.7 FM: call sign KPFK, frequency 90.7
+- 90.5 The Edge - KVHS: call sign KVHS, frequency 90.5
+- CapRadio - Music: call sign KXPR
+- 95.3 KRTY: call sign KRTY, frequency 95.3
+- 95.3 KUIC: call sign KUIC, frequency 95.3
+- 96.7 Bob FM: frequency 96.7
+- KYXZ-LP 107.9 Arroyo Grande, California: call sign KYXZ, frequency 107.9
+- Latino 100.9: frequency 100.9
+- 105.1 HD2 The Wolf: frequency 105.1
+- 106.7 KJUG Country: call sign KJUG, frequency 106.7
+- 96.9 La Caliente: call sign KEBT, frequency 96.9
+- 98.3 KDAR FM: call sign KDAR, frequency 98.3
+- Coast 104.5: call sign KSTT, frequency 104.5
+- KFLG Country: call sign KFLG
+- KBLA 1580 Santa Monica, CA: call sign KBLA, frequency 1580
+- KSVB-LP 94.1 Big Bear Lake, California: call sign KSVB, frequency 94.1
+- KOYO-LP 107.1 Oroville, California: call sign KOYO, frequency 107.1
+- The Patriot AM 1150: frequency 1150
+- KRUR-LP 103.9 "Last Days Radio" Atascadero, California: call sign KRUR, frequency 103.9
+- KXST 91.9 FM - Delta Community Radio: call sign KXST, frequency 91.9
+- KRYZ-LPFM 98.5: call sign KRYZ, frequency 98.5
+- 89.1 FM KADV: call sign KADV, frequency 89.1
+- Amora 94.1 FM: frequency 94.1
+- Cool 105.5: call sign KKHB, frequency 105.5
+- Hot 98.9 FM: frequency 98.9
+- KAZU: call sign KAZU
+- KCMU-LP 103.3 Napa, California: call sign KCMU, frequency 103.3
+- KCNR 1460 AM: call sign KCNR, frequency 1460
+- KFMI (Power 96.3 FM): call sign KFMI, frequency 96.3
+- KJNI-LP 101.7 "JENNiRadio" Lake Elsinore, California: call sign KJNI, frequency 101.7
+- KYAD-LP 101.9 "Radio Ejad" Bakersfield, California: call sign KYAD, frequency 101.9
+- Z100fm: call sign KZRO
+- CAPS Radio KPPQ-LP 104.1 FM: call sign KPPQ, frequency 104.1
+- CapRadio - News: call sign KXJZ
+- KCLU Radio: call sign KCLU
+- Radio Zion 540 AM: frequency 540
+- KLOS 95.5 - HD2: call sign KLOS, frequency 95.5
+- 106.9 The Eagle: call sign KDGL, frequency 106.9
+- 89.7 KSGN: call sign KSGN, frequency 89.7
+- 93.5 KWDC: call sign KWDC, frequency 93.5
+- 93.7 KCLB: call sign KCLB, frequency 93.7
+- Angels Radio AM 830: frequency 830
+- Exitos 98.7: frequency 98.7
+- Fuego 103.5: call sign KPST, frequency 103.5
+- KCBC 770 AM: call sign KCBC, frequency 770
+- KCPR Cal Poly Radio: call sign KCPR
+- KOZT The Coast FM HLS: call sign KOZT
+- The Bull 98.5 FM: call sign KDES, frequency 98.5
+- U-92.7: call sign KKUU, frequency 92.7
+- KRAZy Country: call sign KRAZ
+- 1240 KSMA: call sign KSMA, frequency 1240
+- 92.5 The Krush: call sign KKAL, frequency 92.5
+- 920 KVEC: call sign KVEC, frequency 920
+- 93.1 Hits: call sign KKXX, frequency 93.1
+- 93.3 KZOZ: call sign KZOZ, frequency 93.3
+- The Bull 97.3: call sign KRJK, frequency 97.3
+- Now 100.5: frequency 100.5
+- KNCO News Talk 830 AM: call sign KNCO, frequency 830
+- Radio 94.5 - The Temecula Valley's Only Alternative: frequency 94.5
+- Highway Rock - 99.7 HD3 96.9/94.9 FM: frequency 99.7
+- KFHL - 91.7 FM: call sign KFHL, frequency 91.7
+- KIBS 100.7 FM: call sign KIBS, frequency 100.7
+- KRJF-LP 92.3fm community radio from Santa Rosa CA: call sign KRJF, frequency 92.3
+- KSQD Community Radio: call sign KSQD
+- KNSJ 89.1 FM: call sign KNSJ, frequency 89.1
+- K-Wine 94.5: frequency 94.5
+- KCSB UC Santa Barbara: call sign KCSB
+- KEFC-LP 100.5 "Crossroads Radio" Turlock, California: call sign KEFC, frequency 100.5
+- KEGR Radio: call sign KEGR
+- KHMV-LP 100.9 FM / KHMB 1710 AM - Half Moon Bay, California: call sign KHMV, frequency 100.9
+- KINS 106.3: call sign KINS, frequency 106.3
+- KLPU-LP 101.3 "Camaradio" Ventura, California: call sign KLPU, frequency 101.3
+- KOCI 101.5 FM: call sign KOCI, frequency 101.5
+- KPOD 1240 AM: call sign KPOD, frequency 1240
+- KPTL-LP: call sign KPTL
+- KSFS Embrace the Chaos: call sign KSFS
+- KSVY 91.3 FM: call sign KSVY, frequency 91.3
+- KUKI 103.3: call sign KUKI, frequency 103.3
+- KVBB-LP 94.5 Big Bear Lake, California: call sign KVBB, frequency 94.5
+- KWPX Cowpoke Country Radio: call sign KWPX
+- Fuego 98.9: frequency 98.9
+- KFXM 94.1 FM: call sign KFXM, frequency 94.1
+- KVCR 91.9 FM Inland Public Radio San Bernardino Community College: call sign KVCR, frequency 91.9
+- KVGC - HomeTown Radio for Amador & Calaveras Counties: call sign KVGC
+- KVPR Classical: call sign KVPR
+- K-Brite 740 AM: frequency 740
+- K-FAITH 103.1: frequency 103.1
+- KBCZ 89.3 FM: call sign KBCZ, frequency 89.3
+- KKUP-FM: call sign KKUP
+- NSPR - KFPR 88.9 FM: call sign KFPR, frequency 88.9
+- Real Country 103.5: call sign KNTY, frequency 103.5
+- KWVE: call sign KWVE
+- 105.1 KNCI: call sign KNCI, frequency 105.1
+- KERN Radio: call sign KERN
+- KRML Radio: call sign KRML
+- Pirate Radio: call sign KBOX
+- Sunny Country: call sign KSNI
+- KLWG Radio: call sign KLWG
+- RADIO MEXICO LA GRAN X (FM 101.7): call sign KEGE, frequency 101.7
+- Saigon Radio 106.3 FM: call sign KALI, frequency 106.3
+- El Patron 93.5 FM: frequency 93.5
+- Jam'n 95.7: frequency 95.7
+- KAAD-LP 103.5 Sonora, California: call sign KAAD, frequency 103.5
+- KASK - 91.5 FM: call sign KASK, frequency 91.5
+- KCAA Radio: call sign KCAA
+- KFMB AM 760: call sign KFMB, frequency 760
+- KCBP Community Radio: call sign KCBP
+- KDVS 90.3 FM (UC Davis): call sign KDVS, frequency 90.3
+- KPEG-LP 100.9 Lompoc, California: call sign KPEG, frequency 100.9
+- KYBN Radio 98.10 FM: call sign KYBN
+- KZFX 93.7 FM The Super Rock: call sign KZFX, frequency 93.7
+- KZSC 88.1 Santa Cruz, CA: call sign KZSC, frequency 88.1
+- KZSU 90.1 FM: call sign KZSU, frequency 90.1
+- Max 93.5 FM: frequency 93.5
+- Radio Maranata - KORM-LP: call sign KORM
+- Radio Nuevo Horizonte Del Valle 104.5 FM: frequency 104.5
+- Rhythm 105.9: frequency 105.9
+- The Tee 99.5: call sign KNTI, frequency 99.5
+- Viva 103.1: call sign KDLD, frequency 103.1
+- KFOK: call sign KFOK
+- KGCE-LP 107.9 "Grace Radio" Modesto, California: call sign KGCE, frequency 107.9
+- Angel City Espańol: call sign KTNQ
+- KVVN 1430 AM: call sign KVVN, frequency 1430
+- La Suavecita: call sign KXSE
+- La Tricolor: call sign KMXX
+- Mix 100.5 FM: call sign KPSI, frequency 100.5
+- The Krush 95.9 FM: frequency 95.9
+- Tu Liga Radio 1330 AM: call sign KWKW, frequency 1330
+- KWAVE 107.9: frequency 107.9
+- Lucky 98: call sign KLUK
+- My 97.5: call sign KVMI, frequency 97.5
+- The Knack: call sign KNKK
+- Hot 104.7: call sign KHTN, frequency 104.7
+- KCSC Radio: call sign KCSC
+- KEPT 96.9 FM: call sign KEPT, frequency 96.9
+- KPAY Sports - 102.9 FM - Chico: call sign KPAY, frequency 102.9
+- NSPR - KCHO 91.7 FM: call sign KCHO, frequency 91.7
+- Star 101.3: frequency 101.3
+
+## Dropped by working (9)
+
+- Chenyifaer Radio: not working when the directory last checked
+- NOAA Weather Radio KEC49, Monterey, California: not working when the directory last checked
+- Metabolic Studio's Fault Line Radio: not working when the directory last checked
+- POWER 102.8 LOS ANGELES: not working when the directory last checked
+- DanceRadio.Show: not working when the directory last checked
+- KNHA 100.9 "Yosemite Radio" - Coulterville, California: not working when the directory last checked
+- La Evangelica: not working when the directory last checked
+- La Morenita FM: not working when the directory last checked
+- KPIG-FM: not working when the directory last checked
+
+## Dropped by https (188)
+
+- 101 SMOOTH JAZZ: no HTTPS address
+- Radio Paradise Main Mix (EU) 320k AAC: no HTTPS address
+- 102.7 KIIS FM Los Angeles: no HTTPS address
+- SMOOTH JAZZ 24/7: no HTTPS address
+- Radio Paradise Mellow Mix 320k AAC: no HTTPS address
+- 101 SMOOTH JAZZ MELLOW MIX: no HTTPS address
+- 100hitz - Top 40: no HTTPS address
+- 100hitz The Mix - 80s 90s & Today's Hits: no HTTPS address
+- Radio Paradise Main Mix 128 AAC: no HTTPS address
+- Music Lake - Relaxation Music, Meditation, Focus, Chill, Nature Sounds: no HTTPS address
+- Radio paradise Beyond FLAC+meta: no HTTPS address
+- Radio Paradise Mellow Mix FLAC+meta: no HTTPS address
+- 101 SMOOTH JAZZ: no HTTPS address
+- Radio Paradise Main Mix (EU) FLAC+meta: no HTTPS address
+- Radio Paradise ParaSoul - 320k AAC: no HTTPS address
+- Funkology Radio: no HTTPS address
+- Radio Paradise Rock Mix (EU) 320 AAC: no HTTPS address
+- Radio Paradise Global Mix FLAC+meta: no HTTPS address
+- 100hitz - Hip Hop: no HTTPS address
+- Swing Street Radio: no HTTPS address
+- Radio Paradise KFAT FLAC+meta: no HTTPS address
+- KLYY "Jose FM 97.5 & 103.1" Riverside, CA: no HTTPS address
+- Radio Paradise Mellow Mix 192k MP3: no HTTPS address
+- SomaFM Christmas Rocks!: no HTTPS address
+- KUSC 91.5 Los Angeles, CA (96kbps AAC): no HTTPS address
+- Kroq 106.7: no HTTPS address
+- Radio Yar1: no HTTPS address
+- KCSM Jazz 91.1 FM: no HTTPS address
+- Radio Paradise 2052 (EU) FLAC+meta: no HTTPS address
+- Culture Failure: no HTTPS address
+- Radio Paradise 2050 192k MP3: no HTTPS address
+- KPFK 90.7 FM Listener Sponsored Pacifica Radio: no HTTPS address
+- Radio Paradise Main Mix 320k AAC: no HTTPS address
+- Radio Paradise Rock Mix 192k MP3: no HTTPS address
+- KMUD 91.1 Redwood Community Radio, Garberville, CA: no HTTPS address
+- Smooth Jazz Global: no HTTPS address
+- 100hitz Hot Hitz: no HTTPS address
+- 100hitz Today's New Country: no HTTPS address
+- KSDS "Jazz 88.3" San Diego, CA: no HTTPS address
+- LuxuriaMusic: no HTTPS address
+- Radio Paradise Main Mix 320 MP3: no HTTPS address
+- KSJO-FM Bolly 92.3 FM: no HTTPS address
+- KXLU 88.9FM Los Angeles, CA: no HTTPS address
+- KNBR 680 AM San Francisco, CA: no HTTPS address
+- Radio Paradise Eclectic Mix 320k AAC: no HTTPS address
+- 100hitz - 90's Hitz: no HTTPS address
+- KISQ 98.1 The Breeze: no HTTPS address
+- KPCR 101.9 Pirate Cat Radio: no HTTPS address
+- Radio Paradise Eclectic Mix 192k MP3: no HTTPS address
+- sensimedia roots reggae: no HTTPS address
+- Boss Boss Radio | The Greatest Boss Hits Of All Time!: no HTTPS address
+- thejazzgroove.org WEST: no HTTPS address
+- KEST 1450 AM: no HTTPS address
+- KSCO "Talk Back Radio" 1080 AM Santa Cruz, CA: no HTTPS address
+- Q103.3 KTMQ: no HTTPS address
+- SmoothLounge.com (320k MP3): no HTTPS address
+- KFFP-LP 90.3 FM Freeform Portland: no HTTPS address
+- Radio Paradise Main Mix 192 MP3: no HTTPS address
+- 24-7 The ‘80s: no HTTPS address
+- Capital Public Radio News (KXJZ, KKTO, KUOP, KQNC): no HTTPS address
+- KCHO 91.7 "North State Public Radio" Chico, CA: no HTTPS address
+- XTRA 1360 Fox Sports San Diego: no HTTPS address
+- Radio Paradise Eclectic (EU) 192k OGG: no HTTPS address
+- 100hitz - 90's Alternative: no HTTPS address
+- KHUG - Best Blues Rock Streaming Commercial Free: no HTTPS address
+- KPOO 89.5 San Francisco, CA: no HTTPS address
+- Radio Paradise Mellow Mix 128k AAC: no HTTPS address
+- Radio Paradise Main Mix (EU) 128k MP3: no HTTPS address
+- RHYTHM 86: no HTTPS address
+- Radio Paradise Rock Mix 128k AAC: no HTTPS address
+- KNVBC Revival Radio: no HTTPS address
+- KZYX 90.7 Philo, CA: no HTTPS address
+- LUXURIAMUSIC: no HTTPS address
+- Radio Paradise Main Mix (EU) 64k AAC: no HTTPS address
+- Radio Paradise Rock Mix 32k AAC: no HTTPS address
+- KFJC: no HTTPS address
+- KUCI 88.9 Irvine, CA: no HTTPS address
+- KZSU 90.1 FM Stanford University: no HTTPS address
+- 96.9 The Oasis: no HTTPS address
+- River Theater Radio - KGGV-LP - Guerneville, California: no HTTPS address
+- Freak Stream Freak Radio Santa Cruz: no HTTPS address
+- KRCB 91.1 "North Bay Public Media" Windsor, CA: no HTTPS address
+- KXSF: no HTTPS address
+- SomaFM Black Rock FM: no HTTPS address
+- Capital Public Radio Music (KXPR, KXSR, KXJS): no HTTPS address
+- GotRadio - Alternative Rock: no HTTPS address
+- Radio Paradise 64k AAC: no HTTPS address
+- Radio Paradise Serenity 64k AAC: no HTTPS address
+- KFBK "News Radio 93.1 & 1530" Sacramento, CA: no HTTPS address
+- KSJS: no HTTPS address
+- Radio Paradise World/ETC Mix 192k MP3: no HTTPS address
+- 100hitz - Urban Hitz: no HTTPS address
+- 98.6 the mix server 3: the magnatune and Independant artist channel: no HTTPS address
+- Jake Radio Live: no HTTPS address
+- KOLA 99.9 Redlands, CA: no HTTPS address
+- Radio paradise beyond: no HTTPS address
+- The Jazz Groove Mix 2: no HTTPS address
+- Capital Public Radio Classical: no HTTPS address
+- KQBM-LP 90.7 & 103.7 "Blue Mountain Radio" West Point, CA: no HTTPS address
+- Great American Broadcast Network: no HTTPS address
+- KFJC: no HTTPS address
+- Aloha Joe's Steel Guitar Island: no HTTPS address
+- KYSR 98.7 FM Los Angeles, CA: no HTTPS address
+- RadioParadise-GlobalMix: no HTTPS address
+- Universe Night Radio: no HTTPS address
+- KNSJ Community Radio: no HTTPS address
+- 99.7 LA INVASORA: no HTTPS address
+- KBUU-LP 97.5 Malibu, CA: no HTTPS address
+- KIQI 1010 AM: no HTTPS address
+- KPBS-HD2 Classical San Diego: no HTTPS address
+- KQEV 104.7 Walnut, California: no HTTPS address
+- KVGC Oldies (MP3 128): no HTTPS address
+- KXSF 102.5 "San Francisco Community Radio": no HTTPS address
+- SomaFM Black Rock FM (128k AAC Non-SSL): no HTTPS address
+- KSQQ 96.1 FM: no HTTPS address
+- KCLU 88.3 Thousand Oaks, CA: no HTTPS address
+- 100hitz - Rock: no HTTPS address
+- KSEH "Radio Jose 94.5" Brawley, CA: no HTTPS address
+- KUZZ 550 & 107.9 Bakersfield, CA: no HTTPS address
+- Radio Paradise Mellow Mix 32k AAC: no HTTPS address
+- Radio Paradise Main Mix 24k AAC: no HTTPS address
+- Radio Sausalito 1610 - Sausalito, CA: no HTTPS address
+- Talk 650 KSTE - Where Sacramento Comes To Talk: no HTTPS address
+- Believable Radio: no HTTPS address
+- KDRT-LP 95.7 Davis, CA: no HTTPS address
+- Radio Paradise Main Mix 192k OGG+meta: no HTTPS address
+- Jazzgroove.org Mix 1: no HTTPS address
+- KCNR 1460 Free Fire Radio: no HTTPS address
+- KSCU 103.3 FM: no HTTPS address
+- PAMA FuTuRiX: no HTTPS address
+- PAMA ONE Radio: no HTTPS address
+- Radio Paradise Main Mix (EU) 128k MP3: no HTTPS address
+- Radio Paradise Main Mix 128k MP3: no HTTPS address
+- Rockin 247 Radio: no HTTPS address
+- Sacramento's K-ZAP: no HTTPS address
+- LifeTalkRadio: no HTTPS address
+- KHUM 104.7 & 104.3 Cutten, CA: no HTTPS address
+- KBCZ 90.1 Radio Boulder Creek, CA: no HTTPS address
+- KMIX 100.9 "La Tricolor" Tracy, CA: no HTTPS address
+- KMXX 99.3 "La Tricolor" Imperial, CA: no HTTPS address
+- KVPR 89.3 "Valley Public Radio" Fresno, CA (AAC): no HTTPS address
+- KVPR 89.3 "Valley Public Radio" Fresno, CA (MP3): no HTTPS address
+- KWAV 96.9: no HTTPS address
+- Shouting Fire (Smart Metadata AAC): no HTTPS address
+- Radio Paradies Radio 2050 - 32k AAC: no HTTPS address
+- Radio Paradise Main Mix (EU) 32k ACC: no HTTPS address
+- KCAA: no HTTPS address
+- NAT TV: no HTTPS address
+- humboldt hot air: no HTTPS address
+- No One Radio: no HTTPS address
+- Radio Paradise Beyond... | mp3 192k: no HTTPS address
+- Fat 99 ~ KPHT-LP: no HTTPS address
+- 99.1 KBUU: no HTTPS address
+- BFF.FM: no HTTPS address
+- Cristianos al dia: no HTTPS address
+- Grace Stream: no HTTPS address
+- KOCI low power Orange County, California: no HTTPS address
+- KSFP 102.5 FM: no HTTPS address
+- KZSU-HD2 Stanford University, CA: no HTTPS address
+- PAMA Classic: no HTTPS address
+- Power 95.5: no HTTPS address
+- Radio Jan USA: no HTTPS address
+- Serenata FM: no HTTPS address
+- Sharks Audio Network: no HTTPS address
+- 90.5 KVHS: no HTTPS address
+- 90.5 The Edge: no HTTPS address
+- KRFH: no HTTPS address
+- KQEB 96.9 FM: no HTTPS address
+- KSLG 93.1 Ferndale, CA: no HTTPS address
+- Kvmr: no HTTPS address
+- Alameda Community Radio: no HTTPS address
+- Angels Radio AM830: no HTTPS address
+- KHHM "Hot 103.5" Sacramento, CA: no HTTPS address
+- KJLH "Radio Free 102.3" Compton, CA: no HTTPS address
+- KLOB "Jose FM 94.7" Thousand Palms, CA: no HTTPS address
+- KLOK 99.5 & 99.9 "La Tricolor" Greenfield, CA: no HTTPS address
+- KOZT: no HTTPS address
+- KPST 103.5 "La Tricolor" Coachella, CA: no HTTPS address
+- KRCX "La Tri Color 99.9" Marysville, CA: no HTTPS address
+- KSES "Jose 107.1" Seaside, CA: no HTTPS address
+- KZHP-LP K-ZAP: no HTTPS address
+- LuxuriaMusic [AAC]: no HTTPS address
+- Porchooneh: no HTTPS address
+- Shouting Fire (AAC): no HTTPS address
+- KCSS 91.9 Turlock, CA: no HTTPS address
+- KXRN: no HTTPS address
+- KZNB 1490 & 102.5 "La Z" Petaluma, CA: no HTTPS address
+- Radio Paradise Global 32k AAC: no HTTPS address
+
+## Dropped by local (588)
+
+- SomaFM Groove Salad (128k MP3): no call sign or frequency
+- Radio Paradise Rock Mix FLAC: no call sign or frequency
+- West Coast – G-Funk & Hip-Hop: no call sign or frequency
+- SomaFM Christmas Lounge 256k: no call sign or frequency
+- SomaFM Underground 80s (128k MP3): no call sign or frequency
+- SomaFM Indie Pop Rocks! (128k AAC): no call sign or frequency
+- SomaFM Secret Agent (128k MP3): no call sign or frequency
+- SomaFM Space Station Soma (128k AAC): no call sign or frequency
+- Funk the Planet: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Heavyweight Reggae (256k MP3): no call sign or frequency
+- SomaFM Drone Zone (128k MP3): no call sign or frequency
+- Radio Paradise Mellow Mix FLAC: no call sign or frequency
+- SomaFM Left Coast 70s (320k MP3): no call sign or frequency
+- SmoothJazz.com 128k mp3: no call sign or frequency
+- Indie X FM: on a host that anyone can rent, without both a call sign and a frequency
+- SmoothJazz.com 64k aac+: no call sign or frequency
+- SomaFM Deep Space One (128k MP3): no call sign or frequency
+- SomaFM Groove Salad (128k AAC): no call sign or frequency
+- SomaFM Synphaera Radio: no call sign or frequency
+- Soma FM Groove Salad 320K AAC HLS: no call sign or frequency
+- SomaFM DEF CON Radio (128k AAC): no call sign or frequency
+- SomaFM Fluid (128k MP3): no call sign or frequency
+- 1000 Christmas: no call sign or frequency
+- Coast to Coast AM (Art Bell) - DOPEBEAT: no call sign or frequency
+- SomaFM Groove Salad (HLS FLAC): no call sign or frequency
+- Radio Paradise World/Etc Mix 320k AAC: no call sign or frequency
+- SomaFM Metal Detector (128k AAC): no call sign or frequency
+- KJazz 88.1 HD2 The Bebop Channel: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Deep Space One (32k AAC): no call sign or frequency
+- Radio Mt Lebanon: no call sign or frequency
+- Soma FM Groove Salad 320K AAC HLS Surround: no call sign or frequency
+- SomaFM Bossa Beyond (256k MP3): no call sign or frequency
+- SomaFM Groove Salad Classic (128k MP3): no call sign or frequency
+- SomaFM The Trip (128k AAC): no call sign or frequency
+- SomaFM Department Store Christmas: no call sign or frequency
+- SomaFM Lush (128k MP3): no call sign or frequency
+- SomaFM Beat Blender (128k MP3): no call sign or frequency
+- Radio Paradise Main Mix 320k AAC: no call sign or frequency
+- SomaFM Drone Zone (256k MP3): no call sign or frequency
+- Radio ACID - Everything Chill.: no call sign or frequency
+- SomaFM Seven Inch Soul (128k MP3): no call sign or frequency
+- Radio Paradise Main Mix FLAC+Meta: no call sign or frequency
+- Midnight in the Desert (Art Bell) - DOPEBEAT: no call sign or frequency
+- SomaFM - Deep Space One (128 kb/s AAC): no call sign or frequency
+- SomaFM Lush (128k AAC): no call sign or frequency
+- Metallica FM - DOPEBEAT: no call sign or frequency
+- NonStop Oldies: no call sign or frequency
+- Entropy LA: no call sign or frequency
+- Pure Rock KNAC.COM: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Space Station Soma (320k MP3): no call sign or frequency
+- SomaFM Underground 80s (256k MP3): no call sign or frequency
+- Radio Hamrah رادیو همراه: on a host that anyone can rent, without both a call sign and a frequency
+- AIR1: no call sign or frequency
+- High Fi Dream Radio: no call sign or frequency
+- SomaFM PopTron (128k MP3): no call sign or frequency
+- SomaFM Groove Salad - EE. UU (Ambient/Downtempo): no call sign or frequency
+- SmoothJazz.com 320k mp3: no call sign or frequency
+- SomaFM Suburbs of Goa (128k AAC): no call sign or frequency
+- 1043 MYfm: no call sign or frequency
+- Gorillaz FM - DOPEBEAT: no call sign or frequency
+- ETX.FM - Electronic Listening Music by Exposure Therapy: no call sign or frequency
+- SomaFM Folk Forward (128k AAC): no call sign or frequency
+- Radio Paradise World/Etc Mix FLAC: no call sign or frequency
+- senshiphop: on a host that anyone can rent, without both a call sign and a frequency
+- Seeburg 1000: no call sign or frequency
+- SomaFM CliqHop IDM (256k MP3): no call sign or frequency
+- Radio Yar LA: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Beat Blender (128k AAC): no call sign or frequency
+- SomaFM PopTron (128k AAC): no call sign or frequency
+- SomaFM SF Police Scanner: no call sign or frequency
+- SomaFM Vaporwaves (128k AAC): no call sign or frequency
+- techno-jazz: no call sign or frequency
+- SomaFM Chillits (128k AAC): no call sign or frequency
+- SomaFM Groove Salad (64k AAC): no call sign or frequency
+- Punk Rock Demonstration Radio Station: no call sign or frequency
+- FreaksOnly: on a host that anyone can rent, without both a call sign and a frequency
+- Thinking Frequencies: on a host that anyone can rent, without both a call sign and a frequency
+- Hot 110.1 Fm Plus: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM ThistleRadio (128k MP3): no call sign or frequency
+- M31 Transport Radio: no call sign or frequency
+- SF 10-33: no call sign or frequency
+- SomaFM Drone Zone 2 (128k AAC): no call sign or frequency
+- The Independent FM: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Dub Step Beyond (256k MP3): no call sign or frequency
+- My Cuban Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Melodie Iran: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Covers (128k MP3): no call sign or frequency
+- SomaFM Sonic Universe (128k MP3): no call sign or frequency
+- SomaFM Secret Agent (64k AAC): no call sign or frequency
+- SomaFM Drone Zone (32k AAC): no call sign or frequency
+- Bean Space Radio: no call sign or frequency
+- SomaFM Left Coast 70s (128k MP3): no call sign or frequency
+- ESPN Radio: no call sign or frequency
+- SomaFM Secret Agent (32k AAC): no call sign or frequency
+- Jet.FM HD-2 - Old Time Radio: no call sign or frequency
+- Doom Stew Radio: no call sign or frequency
+- The Maestro Radio – Iran / Iraq: no call sign or frequency
+- SomaFM SF 10-33 (128k MP3): no call sign or frequency
+- Channel 933: no call sign or frequency
+- SomaFM Doomed (256k MP3): no call sign or frequency
+- Yesterday USA Red Network: no call sign or frequency
+- Bible News Prophecy International Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Deeper Shades of House: no call sign or frequency
+- SomaFM CliqHop IDM (128k MP3): no call sign or frequency
+- SomaFM Digitalis (128k MP3): no call sign or frequency
+- SomaFM Illinois Street Lounge (128k MP3): no call sign or frequency
+- LA Talk Radio: no call sign or frequency
+- HEADY: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Boot Liquor (320k MP3): no call sign or frequency
+- The Jazz Station: on a host that anyone can rent, without both a call sign and a frequency
+- DJ Tekness Radio | House Techno Mix Set & EDM Playlists: on a host that anyone can rent, without both a call sign and a frequency
+- LAist: no call sign or frequency
+- Sensimedia Hip-Hop Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Yesterday USA Blue Network: no call sign or frequency
+- 987JAMZ HipHop R&B Plus Afro Beats: no call sign or frequency
+- GotRadio - OG's Hip Hop and RnB: no call sign or frequency
+- Healthy Relationship Talk Radio (HRT Radio): no call sign or frequency
+- Metabolic Studio’s Satellite Radio: no call sign or frequency
+- PrideNation Radio: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Secret Agent (128 AAC): no call sign or frequency
+- Radio Paradise Main Mix 64k AAC: no call sign or frequency
+- KCCR ON AIR | That’s The Way The Cookie Crumbles: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM The Dark Zone (256k MP3): no call sign or frequency
+- Dublab Radio: no call sign or frequency
+- KJBM Just Beautiful Music: on a host that anyone can rent, without both a call sign and a frequency
+- Rosa Scotia Radio: no call sign or frequency
+- Beatport Trance: on a host that anyone can rent, without both a call sign and a frequency
+- Best Jazz Radio: no call sign or frequency
+- Candlelight and Wine: no call sign or frequency
+- Desert Lo-Fi Radio: on a host that anyone can rent, without both a call sign and a frequency
+- KJazz 88.1 HD2: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Folk Forward (128k MP3): no call sign or frequency
+- SomaFM Jolly Old Soul: no call sign or frequency
+- SomaFM Sonic Universe (128k AAC): no call sign or frequency
+- SomaFM The Dark Zone: no call sign or frequency
+- SomaFM Vaporwaves (128k MP3): no call sign or frequency
+- SomaFM Xmas in Frisco (128k MP3): no call sign or frequency
+- CC - Classical Americana: no call sign or frequency
+- Classic Rock Vault: on a host that anyone can rent, without both a call sign and a frequency
+- MYX Radio: no call sign or frequency
+- SomaFM Deep Space One (64k AAC): no call sign or frequency
+- SomaFM Groove Salad Classic (64k AAC): no call sign or frequency
+- The Jazz Groove: no call sign or frequency
+- SomaFM Metal Detector (32k AAC): no call sign or frequency
+- SomaFM Indie Pop Rocks! (32k AAC): no call sign or frequency
+- The Maestro Radio – R&B: no call sign or frequency
+- 24/7 - 80s Power: no call sign or frequency
+- AshRaven Radio: no call sign or frequency
+- La Explosiva: on a host that anyone can rent, without both a call sign and a frequency
+- RHYTHM 86: no call sign or frequency
+- SomaFM Left Coast 70s (128k AAC): no call sign or frequency
+- SomaFM Metal Detector (128k MP3): no call sign or frequency
+- SomaFM n5MD (128k AAC): no call sign or frequency
+- GD Radio: no call sign or frequency
+- SomaFM Drone Zone (64k AAC): no call sign or frequency
+- H-8 Radio La Voz Del Pueblo: no call sign or frequency
+- SomaFM Groove Salad (16k AAC): no call sign or frequency
+- 107.7 The RockIt: on a host that anyone can rent, without both a call sign and a frequency
+- The Choice - 80's Hair & 80's Hits: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Sonic Universe (256k MP3): no call sign or frequency
+- HyeVibes: no call sign or frequency
+- SF70s: on a host that anyone can rent, without both a call sign and a frequency
+- shirley & spinoza: on a host that anyone can rent, without both a call sign and a frequency
+- touhou.radio: no call sign or frequency
+- Bikers Inner Circle Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Country Music World Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Dailycast News: no call sign or frequency
+- LITT Live - Hits: no call sign or frequency
+- Nochebuena Radio: no call sign or frequency
+- Play Chill Radio: no call sign or frequency
+- SomaFM Mission Control (128k MP3): no call sign or frequency
+- The Quiet Hour — Biblical Tools (Bible Ministries International): no call sign or frequency
+- RetroStrange Radio2: no call sign or frequency
+- SomaFM Folk Forward (64k AAC): no call sign or frequency
+- SomaFM Sonic Universe (64K AAC): no call sign or frequency
+- SomaFM The Trip (64k AAC): no call sign or frequency
+- SomaFM Xmas in Frisco (64k AAC): no call sign or frequency
+- Bygolly Old Time Radio: no call sign or frequency
+- SomaFM Sonic Universe (32k AAC): no call sign or frequency
+- SomaFM Underground 80s (32k AAC): no call sign or frequency
+- Gorillaz FM - DOPEBEAT: no call sign or frequency
+- SmoothJazz.com 256k mp3: no call sign or frequency
+- 89.9 Classic Hits Rock Radio: on a host that anyone can rent, without both a call sign and a frequency
+- 98.1 KISS*FM: on a host that anyone can rent, without both a call sign and a frequency
+- Abend Radio · Classical music composed by AI: no call sign or frequency
+- Quran for the Soul: no call sign or frequency
+- West of Nashville: no call sign or frequency
+- 113.FM BPM RADIO: no call sign or frequency
+- Array 107-Adult Rock: on a host that anyone can rent, without both a call sign and a frequency
+- Big R Radio - 80s Punk Rock: no call sign or frequency
+- Braingell Radio: no call sign or frequency
+- Prank Circuit Radio: no call sign or frequency
+- Psyched Radio. San Francisco.: no call sign or frequency
+- Radio Yar PLUS: on a host that anyone can rent, without both a call sign and a frequency
+- Rijan Archer 365 Hip-Hop Pop RnB EDM Cloud Radio: on a host that anyone can rent, without both a call sign and a frequency
+- San Jose Sharks Audio Network: no call sign or frequency
+- Second Life | GOODSound Stream Radio: no call sign or frequency
+- SomaFM Boot Liquor (128k AAC): no call sign or frequency
+- SomaFM Digitalis (128k AAC): no call sign or frequency
+- SomaFM Seven Inch Soul (128k AAC): no call sign or frequency
+- SomaFM ThistleRadio (128k AAC): no call sign or frequency
+- CC - Nuestra Música [In English]: no call sign or frequency
+- Extraterrestrial Radio: no call sign or frequency
+- Sacrameto CapRadio News: no call sign or frequency
+- 希望之聲: no call sign or frequency
+- SomaFM Metal Detector (64k AAC): no call sign or frequency
+- Radio Paradise Mellow Mix 64k AAC: no call sign or frequency
+- SomaFM Lush (64k AAC): no call sign or frequency
+- SomaFM Heavyweight Reggae (32k AAC): no call sign or frequency
+- SomaFM Xmas in Frisco (32k AAC): no call sign or frequency
+- Sbempireradio: no call sign or frequency
+- 97.3 The ARC: on a host that anyone can rent, without both a call sign and a frequency
+- All Groove House: on a host that anyone can rent, without both a call sign and a frequency
+- Antenna Web Los Angeles: no call sign or frequency
+- El compa Yerri Radio: no call sign or frequency
+- SomaFM Digitalis (256k MP3): no call sign or frequency
+- SomaFM The In-Sound (256k MP3): no call sign or frequency
+- 88.3 Life FM: on a host that anyone can rent, without both a call sign and a frequency
+- Blaqhol Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Highway COUNTRY 107.3 & 101.5: on a host that anyone can rent, without both a call sign and a frequency
+- La Rokola del Microbusero: no call sign or frequency
+- Particle FM: no call sign or frequency
+- RAP station: on a host that anyone can rent, without both a call sign and a frequency
+- Rádio flash back online: no call sign or frequency
+- Sacramento Smooth Jazz ®: on a host that anyone can rent, without both a call sign and a frequency
+- SynFM: no call sign or frequency
+- TJS Japanese Radio Station: on a host that anyone can rent, without both a call sign and a frequency
+- 24/7 - Dance: no call sign or frequency
+- 93Q: on a host that anyone can rent, without both a call sign and a frequency
+- ASTERISK RADIO: no call sign or frequency
+- Adora a Dios Media: no call sign or frequency
+- BEATS RADIO: no call sign or frequency
+- BestNetRadio - 90's Alternative: no call sign or frequency
+- Big Reggae Mix: on a host that anyone can rent, without both a call sign and a frequency
+- Christmas106.7: on a host that anyone can rent, without both a call sign and a frequency
+- GHiTTT 84.8 FM LOS ANGELES: on a host that anyone can rent, without both a call sign and a frequency
+- Galaxy TV Radio: no call sign or frequency
+- Hymns Radio: no call sign or frequency
+- Indie X FM: on a host that anyone can rent, without both a call sign and a frequency
+- Jake Radio: on a host that anyone can rent, without both a call sign and a frequency
+- La Reggaetonera Radio: no call sign or frequency
+- RMusic: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Punjab: no call sign or frequency
+- Rhythm 86: no call sign or frequency
+- SomaFM Dub Step Beyond (128k MP3): no call sign or frequency
+- SomaFM Underground 80s (128k AAC): no call sign or frequency
+- SportyFM Hip-Hop: on a host that anyone can rent, without both a call sign and a frequency
+- The Forbidden Coconut Radio: no call sign or frequency
+- Vinyl Diffusion Radio: on a host that anyone can rent, without both a call sign and a frequency
+- freefm.lk - USA Sinhala Radio: on a host that anyone can rent, without both a call sign and a frequency
+- radio san diego: no call sign or frequency
+- CC - Christmas: no call sign or frequency
+- 22 West Radio: no call sign or frequency
+- Absolute Classic Hits: on a host that anyone can rent, without both a call sign and a frequency
+- Apple Music Country: no call sign or frequency
+- KidsDotRadio: on a host that anyone can rent, without both a call sign and a frequency
+- Poor Peoples Revolutionary Radio: no call sign or frequency
+- Radio Paradise Rock Mix 64k AAC: no call sign or frequency
+- Crimetime: on a host that anyone can rent, without both a call sign and a frequency
+- Sikhnet Radio - Gurdwara San Jose: no call sign or frequency
+- SomaFM Black Rock FM (32k): no call sign or frequency
+- SomaFM PopTron (32k AAC): no call sign or frequency
+- American Top 40: no call sign or frequency
+- Radio Sausalito: no call sign or frequency
+- Ram Dass Endless Now: no call sign or frequency
+- Belcanto Radio: no call sign or frequency
+- EL RITMO DE HOY: no call sign or frequency
+- Armenian Radio: no call sign or frequency
+- Classic Songs Uncut: on a host that anyone can rent, without both a call sign and a frequency
+- Flow Smooth Jazz: on a host that anyone can rent, without both a call sign and a frequency
+- KSPC: on a host that anyone can rent, without both a call sign and a frequency
+- The Maestro Radio – Pop: no call sign or frequency
+- West Coast Golden Radio: no call sign or frequency
+- The Valley 80s: no call sign or frequency
+- 113.fm Energy! Radio: no call sign or frequency
+- 2BAD Radio: on a host that anyone can rent, without both a call sign and a frequency
+- 90 USFM: on a host that anyone can rent, without both a call sign and a frequency
+- Adora Radio: no call sign or frequency
+- Adora Radio FM: no call sign or frequency
+- Adora Uni Radio: no call sign or frequency
+- Adora a Dios Radio: no call sign or frequency
+- Afroman Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Alfa Radio Internacional: on a host that anyone can rent, without both a call sign and a frequency
+- Alt Boss Gold Radio: no call sign or frequency
+- Anuncios Barak: no call sign or frequency
+- Best Of Hits Urban Radio: no call sign or frequency
+- Bomb Shelter Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Bott Radio Network: on a host that anyone can rent, without both a call sign and a frequency
+- CC3PO Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Classic Hits JFRC: on a host that anyone can rent, without both a call sign and a frequency
+- Color Stereo Radio: no call sign or frequency
+- Compton 2 New York Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Crooner Radio: no call sign or frequency
+- DA Radio Show: on a host that anyone can rent, without both a call sign and a frequency
+- Dream Chimney Radio: on a host that anyone can rent, without both a call sign and a frequency
+- El Rinconcito Musical Radio Club: on a host that anyone can rent, without both a call sign and a frequency
+- Estereo Roca Viva: no call sign or frequency
+- Estereo Tiempo Final: no call sign or frequency
+- Gabby's Art Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Global EDM Radio: on a host that anyone can rent, without both a call sign and a frequency
+- GotRadio - The 60s: no call sign or frequency
+- HealthyLife.Net: no call sign or frequency
+- Hits101 Radio: no call sign or frequency
+- Hollywood Candlelight and Wine: on a host that anyone can rent, without both a call sign and a frequency
+- Holy Ghost Radio: no call sign or frequency
+- IME iRadio: on a host that anyone can rent, without both a call sign and a frequency
+- Jesus People Radio: on a host that anyone can rent, without both a call sign and a frequency
+- K-Chapel 97.1 FM: on a host that anyone can rent, without both a call sign and a frequency
+- KGBN: on a host that anyone can rent, without both a call sign and a frequency
+- KHUG: on a host that anyone can rent, without both a call sign and a frequency
+- KRTM Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Kiss Club FM: on a host that anyone can rent, without both a call sign and a frequency
+- Kmob1003: on a host that anyone can rent, without both a call sign and a frequency
+- LA CANCION DE LA TROVA: on a host that anyone can rent, without both a call sign and a frequency
+- La Zeta Quince Ochenta: on a host that anyone can rent, without both a call sign and a frequency
+- NEW LIFE: no call sign or frequency
+- Public Radio San Francisco: on a host that anyone can rent, without both a call sign and a frequency
+- Punk Rock Demonstration: no call sign or frequency
+- Radio Consentida Los Angeles: no call sign or frequency
+- Radio Free Gospel: no call sign or frequency
+- Rhythm 86: no call sign or frequency
+- Route 66 Country Radio: no call sign or frequency
+- Rythm86: no call sign or frequency
+- SkandaloMuzical: no call sign or frequency
+- SomaFM CliqHop IDM (128k AAC): no call sign or frequency
+- SomaFM Dub Step Beyond (128k AAC): no call sign or frequency
+- SomaFM Live (128k MP3): no call sign or frequency
+- SomaFM The In-Sound: no call sign or frequency
+- Subcode: on a host that anyone can rent, without both a call sign and a frequency
+- The Jazz Knob: on a host that anyone can rent, without both a call sign and a frequency
+- Mihan TV: no call sign or frequency
+- 80er 90er und Today's Hitz: no call sign or frequency
+- 94.2 Blazin: no call sign or frequency
+- Animal Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Boss Boss Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Jesus Worship Club Radio: on a host that anyone can rent, without both a call sign and a frequency
+- RADIO LA PREFERIDA: no call sign or frequency
+- Radio Paradise World/Etc Mix 64k AAC: no call sign or frequency
+- SomaFM Christmas Lounge 64k: no call sign or frequency
+- SomaFM Space Station Soma (64k AAC): no call sign or frequency
+- SomaFM Suburbs of Goa (64k AAC): no call sign or frequency
+- Estereorevelacion: no call sign or frequency
+- Los Angeles Temple Live: no call sign or frequency
+- SmoothJazz.com (32k MP3): no call sign or frequency
+- SomaFM ThistleRadio (32k AAC): no call sign or frequency
+- SomaFM n5MD (32k AAC): no call sign or frequency
+- iCiti Radio Los Angeles: no call sign or frequency
+- Believe Radio Bay Area: on a host that anyone can rent, without both a call sign and a frequency
+- Eardrum Buzz Radio: no call sign or frequency
+- Gurdwara Sahib West Sacramento: no call sign or frequency
+- Jet.FM HD-1 - I Heart Jet.FM: no call sign or frequency
+- Lancaster Baptist Church: no call sign or frequency
+- RHYTHM 86: no call sign or frequency
+- Radio Bilingue: no call sign or frequency
+- Signal City — HX College: no call sign or frequency
+- SmoothLounge.com 256k mp3: no call sign or frequency
+- Backlink Broadcast: on a host that anyone can rent, without both a call sign and a frequency
+- Grok and Roll: on a host that anyone can rent, without both a call sign and a frequency
+- KSRW Eastern Sierra Wave: on a host that anyone can rent, without both a call sign and a frequency
+- Kaleidophonics Radio Network: no call sign or frequency
+- OpenAir: on a host that anyone can rent, without both a call sign and a frequency
+- Praise Hits: no call sign or frequency
+- Sacramento kings Radio: no call sign or frequency
+- Trakas FM: no call sign or frequency
+- UCLA Radio: no call sign or frequency
+- XXX80s: on a host that anyone can rent, without both a call sign and a frequency
+- Big49 Radio: no call sign or frequency
+- Ghetto Alien Radio: no call sign or frequency
+- Greg Radio 1650am: on a host that anyone can rent, without both a call sign and a frequency
+- Hitwave: no call sign or frequency
+- Indie Hits Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Its Not You Its Me Radio: no call sign or frequency
+- KARL Radio: on a host that anyone can rent, without both a call sign and a frequency
+- KPIU Radio: on a host that anyone can rent, without both a call sign and a frequency
+- KSAV: on a host that anyone can rent, without both a call sign and a frequency
+- KSWV Radio Shockwave: on a host that anyone can rent, without both a call sign and a frequency
+- KVIP Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Kewl.FM: on a host that anyone can rent, without both a call sign and a frequency
+- Key56 Radio Soul Hits: on a host that anyone can rent, without both a call sign and a frequency
+- Kurn Urban Network: on a host that anyone can rent, without both a call sign and a frequency
+- LA Underground Radio: on a host that anyone can rent, without both a call sign and a frequency
+- LITT Live - Cadillacc Music: no call sign or frequency
+- Latino 97.9: on a host that anyone can rent, without both a call sign and a frequency
+- Little Saigon Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Lucid Dreams: on a host that anyone can rent, without both a call sign and a frequency
+- Musica de Adoracion: no call sign or frequency
+- Musical Justice: on a host that anyone can rent, without both a call sign and a frequency
+- Pop Gold Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Punk Rock Demonstration: no call sign or frequency
+- RADIO PROMESA VIVA: no call sign or frequency
+- RADIO VISION DE CRISTO: no call sign or frequency
+- Radio Bob: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Eben Ezer: no call sign or frequency
+- Radio Jan USA: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Misericordia y Justicia: no call sign or frequency
+- Radio Misericordia y Justicia - San Francisco: on a host that anyone can rent, without both a call sign and a frequency
+- SOS Radio Network: no call sign or frequency
+- SmoothLounge.com 128k mp3: no call sign or frequency
+- SomaFM Illinois Street Lounge (128k AAC): no call sign or frequency
+- SomaFM SF in SF: no call sign or frequency
+- Soul Radio Coast2Coast: on a host that anyone can rent, without both a call sign and a frequency
+- Starter Nest Media Radio: no call sign or frequency
+- Sunrise Radio California: on a host that anyone can rent, without both a call sign and a frequency
+- Tampa Bay FM: on a host that anyone can rent, without both a call sign and a frequency
+- Tejano Network: on a host that anyone can rent, without both a call sign and a frequency
+- That 80's Channel: on a host that anyone can rent, without both a call sign and a frequency
+- The OG Stream: no call sign or frequency
+- The Plug | Syndication Network: on a host that anyone can rent, without both a call sign and a frequency
+- X2MRadio: on a host that anyone can rent, without both a call sign and a frequency
+- idobi Radio: no call sign or frequency
+- 希望之聲 粵語台: no call sign or frequency
+- CC - Ultimate Playlist: no call sign or frequency
+- CRN 1: no call sign or frequency
+- La Numero 1: no call sign or frequency
+- La Senda Antigua: on a host that anyone can rent, without both a call sign and a frequency
+- 100Hitz - Alternative Hitz: no call sign or frequency
+- EDM Sessions: on a host that anyone can rent, without both a call sign and a frequency
+- KePadre Radio: no call sign or frequency
+- La Remix Radio: no call sign or frequency
+- Radio Restauracion SB: no call sign or frequency
+- SomaFM Black Rock FM (64k): no call sign or frequency
+- Top 40's Greatest Hits: no call sign or frequency
+- Mix 96 Sacramento, CA: no call sign or frequency
+- Radio Hamrah: on a host that anyone can rent, without both a call sign and a frequency
+- SomaFM Mission Control (32k AAC): no call sign or frequency
+- SomaFM Suburbs of Goa (32k AAC): no call sign or frequency
+- San Mateo Fire Dispatch Control 1: no call sign or frequency
+- Jet.FM: no call sign or frequency
+- KaoticRadio: no call sign or frequency
+- Qur’an for the heart: no call sign or frequency
+- KBRG-DB — The Bridge Gospel Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Alabanzas: on a host that anyone can rent, without both a call sign and a frequency
+- Turnon Radio International: on a host that anyone can rent, without both a call sign and a frequency
+- WIYD Internet Radio Station: on a host that anyone can rent, without both a call sign and a frequency
+- La Nueva 107.9: on a host that anyone can rent, without both a call sign and a frequency
+- La Nueva 1100 y 100.3: on a host that anyone can rent, without both a call sign and a frequency
+- Radio 107 Network: on a host that anyone can rent, without both a call sign and a frequency
+- Sonlife Radio Network: no call sign or frequency
+- Gospel Good Vibes: no call sign or frequency
+- KIMOA Radio Network: no call sign or frequency
+- KWTF: on a host that anyone can rent, without both a call sign and a frequency
+- Lina Peligrosa: no call sign or frequency
+- Misionero Radio (Radio Cristiana): on a host that anyone can rent, without both a call sign and a frequency
+- NUXRADIO: no call sign or frequency
+- Radio Milenio: no call sign or frequency
+- Radio pod cristo: on a host that anyone can rent, without both a call sign and a frequency
+- Reggae Town Music: on a host that anyone can rent, without both a call sign and a frequency
+- River Theater Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Rock Soup Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Southern California Singer-Songwriter Radio: on a host that anyone can rent, without both a call sign and a frequency
+- The Maestro Radio – PET MUZIK: no call sign or frequency
+- The Miller Lights Radio: no call sign or frequency
+- Trinity County Community Radio: no call sign or frequency
+- UHyped Radio: on a host that anyone can rent, without both a call sign and a frequency
+- VPN Radio: on a host that anyone can rent, without both a call sign and a frequency
+- VivaFM Radio: no call sign or frequency
+- network continental live: no call sign or frequency
+- mykrak.com: no call sign or frequency
+- BobbyFm: no call sign or frequency
+- CC3PO Radio: no call sign or frequency
+- Classic Hits JFRC: on a host that anyone can rent, without both a call sign and a frequency
+- Dream Chimney Radio: on a host that anyone can rent, without both a call sign and a frequency
+- ESTEREO VISION CELESTIAL: no call sign or frequency
+- EarGlow Radio: on a host that anyone can rent, without both a call sign and a frequency
+- KYCC Radio: on a host that anyone can rent, without both a call sign and a frequency
+- LA 405 FM: no call sign or frequency
+- LITT Live - Alt X: no call sign or frequency
+- LIVE 105.5 Mobile Radio Station: on a host that anyone can rent, without both a call sign and a frequency
+- LVA Radio Cristiana: on a host that anyone can rent, without both a call sign and a frequency
+- La Bandida Grupera: no call sign or frequency
+- La Mexicanita radio: no call sign or frequency
+- La Voz Cristiana: no call sign or frequency
+- Lancer Radio Network: no call sign or frequency
+- Latino Sound Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Life Lounge Radio: no call sign or frequency
+- Lounge Music Station: no call sign or frequency
+- MakerRadio: no call sign or frequency
+- MrDemonKat's Favorite Songs Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Only Hitz Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Origin Radio Ghana: on a host that anyone can rent, without both a call sign and a frequency
+- Oroville Community Radio: no call sign or frequency
+- PINK SKY California: on a host that anyone can rent, without both a call sign and a frequency
+- Pan De Vida Network: on a host that anyone can rent, without both a call sign and a frequency
+- Power88.FM: on a host that anyone can rent, without both a call sign and a frequency
+- Promise FM 89.7: on a host that anyone can rent, without both a call sign and a frequency
+- Promote The Peace Radio: on a host that anyone can rent, without both a call sign and a frequency
+- RD Revival: no call sign or frequency
+- RENZ 510 Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Adorale: no call sign or frequency
+- Radio Cristiana Principe de Paz: no call sign or frequency
+- Radio Cristo te Llama Los Angeles: no call sign or frequency
+- Radio El Fin Del Mundo: no call sign or frequency
+- Radio Frecuencia Latina: no call sign or frequency
+- Radio Hosana USA: no call sign or frequency
+- Radio Inspiración: no call sign or frequency
+- Radio La Corpeña 504: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Lazer: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Levantate Y Resplandece: no call sign or frequency
+- Radio Libertad: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Llamada Final: no call sign or frequency
+- Radio Luz Del Evangelio: no call sign or frequency
+- Radio Ma Va Shoma: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Pan Am: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Perfecto Amor: no call sign or frequency
+- Radio Requeton Mix 502: on a host that anyone can rent, without both a call sign and a frequency
+- Radio Torre Fuerte: no call sign or frequency
+- Radio Voz De Alerta: no call sign or frequency
+- Radio Voz y Vision: no call sign or frequency
+- Radio Y Tv Generacion De Fuego: no call sign or frequency
+- Radio Za: no call sign or frequency
+- Radio Zo: no call sign or frequency
+- Radio Zote: on a host that anyone can rent, without both a call sign and a frequency
+- RadioSlot: The Best Mix Slot: no call sign or frequency
+- Radios Cristianas HD: no call sign or frequency
+- Retro Plus FM: on a host that anyone can rent, without both a call sign and a frequency
+- RockHeavy: no call sign or frequency
+- Romantic Radio: no call sign or frequency
+- SMRN5001: no call sign or frequency
+- SO REAL 2 RAW RADIO: on a host that anyone can rent, without both a call sign and a frequency
+- Sauti Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Slick Nick Radio: no call sign or frequency
+- Sol 98.4 FM: no call sign or frequency
+- Solo Para Ti Radio: no call sign or frequency
+- SomaFM Specials (128k AAC): no call sign or frequency
+- Sonido Arriola: no call sign or frequency
+- SpiritPlants Radio: no call sign or frequency
+- SportyFM: on a host that anyone can rent, without both a call sign and a frequency
+- Star Radio California: on a host that anyone can rent, without both a call sign and a frequency
+- Stereo La Voz Del Espiritu Santo: no call sign or frequency
+- Sunnydale Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Superstar Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Tequila FM: on a host that anyone can rent, without both a call sign and a frequency
+- That Christmas Channel: no call sign or frequency
+- The Bomb: on a host that anyone can rent, without both a call sign and a frequency
+- The Plug 108: on a host that anyone can rent, without both a call sign and a frequency
+- Titan Internet Radio: on a host that anyone can rent, without both a call sign and a frequency
+- Toximania: on a host that anyone can rent, without both a call sign and a frequency
+- TuKositaRadio: no call sign or frequency
+- TvoRadio: on a host that anyone can rent, without both a call sign and a frequency
+- Vogue Play | San Diego: on a host that anyone can rent, without both a call sign and a frequency
+- West Coast Golden Radio: no call sign or frequency
+- White Xmas Radio: no call sign or frequency
+- ZMIX97: on a host that anyone can rent, without both a call sign and a frequency
+- ZenZon Radio: no call sign or frequency
+- idobi Anthm: no call sign or frequency
+- CC - Nuestra Música [En Español]: no call sign or frequency
+- CC - The Great Escape: no call sign or frequency
+- CRN 2: no call sign or frequency
+- CRN 3: no call sign or frequency
+- CRN 4: no call sign or frequency
+- CRN 5: no call sign or frequency
+- CRN 6: no call sign or frequency
+- CRN 7: no call sign or frequency
+- KVMRX: no call sign or frequency
+- La Kalle Network: no call sign or frequency
+- LeoFM: no call sign or frequency
+- Pretty Good Radio: no call sign or frequency
+- Radio Mi Preferida: no call sign or frequency
+- Studio 92.5: on a host that anyone can rent, without both a call sign and a frequency
+- Radio La Luz De Cristo: no call sign or frequency
+- MellowRock.com: no call sign or frequency
+- Fox Sports 1270AM Palm Springd: on a host that anyone can rent, without both a call sign and a frequency
+- GotRadio - AAA Boulevard: no call sign or frequency
+- La Island Radio: on a host that anyone can rent, without both a call sign and a frequency
+- La Jungla FM: no call sign or frequency
+- La Poderosa de Rancho: no call sign or frequency
+- La Redencion: no call sign or frequency
+- MOD FM: no call sign or frequency
+- RADIO MAZZ: no call sign or frequency
+- Radio Inspiracion Divina: no call sign or frequency
+- Radio Kandela: no call sign or frequency
+- Santa Cruz Voice: on a host that anyone can rent, without both a call sign and a frequency
+- SmoothLounge.com 64k aac+: no call sign or frequency
+- SomaFM Indie Pop Rocks! (64k AAC): no call sign or frequency
+- SomaFM ThistleRadio (64k AAC): no call sign or frequency
+- St. John Paul II Catholic Radio: no call sign or frequency
+- Virijallu FM: no call sign or frequency
+- MIX 96 Sacramento: no call sign or frequency
+- SmoothLounge.com 32k mp3: no call sign or frequency
+- LA Clippers iHeart: no call sign or frequency
+- Ambrosia Denise Music Radio: no call sign or frequency
+- Angel City Radio: no call sign or frequency
+- Lower Grand Radio: no call sign or frequency
+- One Light Radio: no call sign or frequency
+- Radio Raices Argentinas: no call sign or frequency
+- Radio Sausalito: no call sign or frequency
+- Siccness Radio: no call sign or frequency
+- The Latent fm: no call sign or frequency
+
+## Dropped by duplicate (32)
+
+- KQED 88.5FM NPR - San Francisco, CA (128 AAC): same station as 88.5 KQED
+- KCRW ECLECTIC 24: same station as KCRW Live 89.9 FM (AAC)
+- KCRW News 24 (AAC): same station as KCRW Live 89.9 FM (AAC)
+- KCRW 88.9 FM - Live: same station as KCRW Live 89.9 FM (AAC)
+- KCRW Eclectic 24 (AAC): same station as KCRW Live 89.9 FM (AAC)
+- KCRW NEWS24: same station as KCRW Live 89.9 FM (AAC)
+- KPBS Classical San Diego AAC 256: same station as KPBS
+- KCRW ECLECTIC 24 - High: same station as KCRW Live 89.9 FM (AAC)
+- KCRW Danse 24: same station as KCRW Live 89.9 FM (AAC)
+- KCRW Vintage24: same station as KCRW Live 89.9 FM (AAC)
+- 97.5 KDEE: same station as KDEE-LP 97.9 Sacramento, California
+- KPBS-FM: same station as KPBS
+- 1260 KYA: same station as Classic 1260 KYA
+- 93.3 La Raza (Solo Idólos Con Música De Calidad ): same station as 93.3 La Raza
+- La Raza 97.9 FM (Solo Idolos y Música de Calidad ): same station as 97.9 La Raza
+- 98.1 KJUG: same station as 106.7 KJUG Country
+- KIRN 670 AM: same station as 670AM KIRN
+- KATY 101.3: same station as 101.3/1043.9 Katy FM - Temecula, CA
+- KKXX - Life Radio: same station as 93.1 Hits
+- KPOD 97.9 FM: same station as KPOD 1240 AM
+- KVCR 91.9FM: same station as KVCR 91.9 FM Inland Public Radio San Bernardino Community College
+- KVGC 1340 AM: same station as KVGC - HomeTown Radio for Amador & Calaveras Counties
+- KCBX: same station as KCBX San Luis Obispo, CA
+- KDGL The Eagle 106.9 FM: same station as 106.9 The Eagle
+- Spirit 88.9 FM: same station as Spirit Radio
+- 89.7 KSGN: same station as 89.7 KSGN
+- 89.7 KSGN: same station as 89.7 KSGN
+- KDVS Davis: same station as KDVS 90.3 FM (UC Davis)
+- Savage Radio KSVG: same station as KSVG - Savage Radio
+- Valley Public Radio: same station as KVPR Classical
+- Now 100.5: same station as Now 100.5
+- Star 94: same station as KNCO News Talk 830 AM

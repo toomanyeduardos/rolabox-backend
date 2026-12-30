@@ -41,13 +41,15 @@ GitHub runs it on every pull request, with two more commands that you can also r
 | --- | --- |
 | `cmd/api` | The program for the public API. It reads the settings, connects the parts and starts |
 | `internal/platform` | What any feature needs to run, such as the web server and its settings |
+| `internal/radio` | Live Radio. So far, the rules that clean the list of stations |
 | `internal/checks` | Tests of this repo's own rules, such as which package may use which |
 | `tools` | The version of each development tool |
 | `.github` | What GitHub runs on each pull request, and the automatic updates |
 | `docs/adr` | The decisions behind the architecture, and the rules that follow from them |
+| `docs/features` | How each feature behaves today |
 | `docs/design` | The plans for the service and for Live Radio |
 
-Features will be folders in `internal/`, next to `platform`.
+Each feature is a folder in `internal/`, next to `platform`.
 
 ## If you are new to Go
 
