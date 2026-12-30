@@ -12,13 +12,16 @@ CONTRACT := api/openapi.yaml
 CONTRACT_BASE := origin/main
 
 .DEFAULT_GOAL := help
-.PHONY: help run check format-check lint test contract secrets vulnerabilities format
+.PHONY: help run key check format-check lint test contract secrets vulnerabilities format
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{ printf "make %-16s %s\n", $$1, $$2 }'
 
 run: ## Start the public API on http://localhost:8080
-	HOST=localhost go run ./cmd/api
+	@if [ -f .env ]; then set -a; . ./.env; set +a; fi; HOST=localhost go run ./cmd/api
+
+key: ## Create an API key, and show the setting that it needs
+	@go run ./cmd/newkey
 
 check: format-check lint test ## Check the formatting, look for mistakes and run the tests
 

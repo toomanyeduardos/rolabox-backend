@@ -6,6 +6,8 @@
 - **Reviewers:** AI-assisted review
 - **Revised 2026-12-29:** Rules 1 to 3 are now `[enforced]`. BE_INFRA/02 added their check. Tool
   versions are fixed in `tools/`, where Dependabot can update them.
+- **Revised 2026-12-29:** `cmd/` can also hold small commands for the developer. The first,
+  `cmd/newkey`, creates an API key, and doesn't belong in the public API's program.
 
 ## Context
 
@@ -47,6 +49,7 @@ cmd/
   api/         the public API
   admin/       the admin site
   jobs/        the scheduled jobs
+  newkey/      a command for the developer, which creates an API key
 internal/
   platform/    what any feature needs to run
   radio/       the Live Radio feature
@@ -59,6 +62,7 @@ Each folder is created when something needs it, not before. The first is `cmd/ap
 | Part | What it holds |
 | --- | --- |
 | `cmd/<role>` | One small program per role. It reads the settings, connects the parts and starts |
+| `cmd/<command>` | A small command that the developer runs by hand. It is never deployed |
 | `internal/platform` | What is needed to run any feature: configuration, the database connection, logging, errors, API keys, request limits, admin login and the audit log. Each is a package inside it |
 | `internal/<feature>` | Everything about one feature: its endpoints, its logic, its jobs, its queries and its section of the admin site |
 

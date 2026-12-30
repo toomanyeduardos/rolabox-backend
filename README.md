@@ -3,12 +3,22 @@
 The backend service for Rolabox, an Android music and podcast player with a click wheel. Its first
 feature will be **Live Radio**: a clean list of local US radio stations for the app to play.
 
-It is at an early stage. Today it runs on a developer's computer and answers one path, `/health`.
+It is at an early stage. Today it runs on a developer's computer and answers one path, `/health`. Every
+other path will need an API key, and the check for it is ready.
 
 ## Run it
 
 You need [Go](https://go.dev/doc/install) and `make`, which macOS includes with Apple's command line
 tools. On a Mac with Homebrew, `brew install go` installs Go.
+
+The API is only for approved apps, so it needs at least one API key to start. Create one for yourself:
+
+```bash
+make key
+```
+
+It shows the key once, and a line to put in a file named `.env` in this folder. Git ignores that file.
+Then start the server:
 
 ```bash
 make run
@@ -18,6 +28,25 @@ Open <http://localhost:8080/health>. It answers `{"status":"ok"}`. Press Ctrl+C 
 
 `localhost` means this computer, and `8080` is the port, a number that tells apart the programs
 listening on it. If another program is using 8080, choose another with `PORT=9000 make run`.
+
+Any other path needs the key, in a header:
+
+```bash
+curl -H "X-Api-Key: <your key>" http://localhost:8080/v1/radio/places
+```
+
+It answers `404` for now, because Live Radio's paths aren't built yet. Without the key, it answers `401`.
+
+## Clients
+
+Each approved app is a **client**. They are listed in the setting `API_CLIENTS`, in JSON:
+
+| Field | What it is |
+| --- | --- |
+| `name` | Identifies the client in the logs. Lower case letters, digits and hyphens |
+| `keyHashes` | The hashes of its one or two keys, from `make key`. Never a key itself |
+| `requestsPerMinute` | Its request limit, shared by everyone who uses the app |
+| `off` | `true` to refuse it. Can be left out |
 
 ## Check it
 
@@ -42,6 +71,7 @@ GitHub runs it on every pull request, with three more commands that you can also
 | --- | --- |
 | `api` | The contract between the service and the apps, as an OpenAPI file |
 | `cmd/api` | The program for the public API. It reads the settings, connects the parts and starts |
+| `cmd/newkey` | A command that creates an API key |
 | `internal/platform` | What any feature needs to run, such as the web server and its settings |
 | `internal/radio` | Live Radio. So far, the rules that clean the list of stations |
 | `internal/checks` | Tests of this repo's own rules, such as which package may use which |

@@ -3,6 +3,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"net"
 	"net/http"
@@ -10,6 +11,7 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/toomanyeduardos/rolabox-backend/internal/platform/apikey"
 	"github.com/toomanyeduardos/rolabox-backend/internal/platform/config"
 	"github.com/toomanyeduardos/rolabox-backend/internal/platform/health"
 	"github.com/toomanyeduardos/rolabox-backend/internal/platform/httpserver"
@@ -36,18 +38,26 @@ func run(ctx context.Context, logger *slog.Logger) error {
 		return err
 	}
 
+	clients, err := apikey.Parse(os.Getenv("API_CLIENTS"))
+	if err != nil {
+		return fmt.Errorf("API_CLIENTS: %w. To create a key, run 'make key'", err)
+	}
+
 	var listenConfig net.ListenConfig
 	listener, err := listenConfig.Listen(ctx, "tcp", addr)
 	if err != nil {
 		return err
 	}
 
-	return httpserver.Run(ctx, logger, listener, routes())
+	return httpserver.Run(ctx, logger, listener, routes(clients))
 }
 
+// openPaths need no API key. Every other path does.
+var openPaths = []string{"/health"}
+
 // routes says which code answers which path.
-func routes() http.Handler {
+func routes(clients *apikey.Clients) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", health.Handle)
-	return mux
+	return clients.Require(openPaths, mux)
 }
