@@ -2,6 +2,24 @@
 
 How the feature behaves today. The plan for the rest is in [its design](../design/002-live-radio.md).
 
+## What the API answers
+
+[The contract](../../api/openapi.yaml) describes three paths, and every answer needs an API key:
+
+| Path | Answer today |
+| --- | --- |
+| `/v1/radio/places` | The US, with California, Utah and Wyoming: the states of the [saved sample](#the-saved-sample-and-its-reports) |
+| `/v1/radio/stations` | A state's stations, the most popular first |
+| `/v1/radio/removed` | An empty list, until there is a database |
+
+- **The list is cleaned when the program starts,** from the sample, which is inside the program.
+- **A station's ID is computed from the directory's ID for it,** so it is the same after a restart. When two
+  entries are the same station, it is the ID of the one that is kept. If a new sample keeps the other one,
+  the ID changes. The database will end that, by saving each ID with its station, before any app is
+  released.
+- **An app asks again after an hour.** This is `cacheControl` in `internal/radio/handler.go`. It must become a
+  week before production, as in the design.
+
 ## Cleaning the list
 
 The stations come from [Radio Browser](https://www.radio-browser.info/), a public directory that anyone
@@ -39,9 +57,10 @@ What the rules get wrong, on purpose or for now:
 
 ## The saved sample and its reports
 
-`internal/radio/testdata/us-sample.json` has every station that the directory listed in California, Utah
+`internal/radio/sample/us.json` has every station that the directory listed in California, Utah
 and Wyoming on 2026-12-29. Unused fields were left out, and so were sessions and tokens in addresses.
-Tests read it, and never call the directory.
+The API serves it, and
+tests read it. Neither calls the directory.
 
 A report for each state, in `internal/radio/testdata/reports`, says what each rule kept and dropped,
 and why. A test fails when a report is out of date. After changing a rule, write them again and review

@@ -1,10 +1,10 @@
 # Rolabox backend
 
 The backend service for Rolabox, an Android music and podcast player with a click wheel. Its first
-feature will be **Live Radio**: a clean list of local US radio stations for the app to play.
+feature is **Live Radio**: a clean list of local US radio stations for the app to play.
 
-It is at an early stage. Today it runs on a developer's computer and answers one path, `/health`. Every
-other path will need an API key, and the check for it is ready.
+It is at an early stage. Today it runs on a developer's computer, and serves the stations of California,
+Utah and Wyoming from a saved sample.
 
 ## Run it
 
@@ -32,10 +32,11 @@ listening on it. If another program is using 8080, choose another with `PORT=900
 Any other path needs the key, in a header:
 
 ```bash
-curl -H "X-Api-Key: <your key>" http://localhost:8080/v1/radio/places
+curl -H "X-Api-Key: <your key>" "http://localhost:8080/v1/radio/stations?country=US&region=US-UT"
 ```
 
-It answers `404` for now, because Live Radio's paths aren't built yet. Without the key, it answers `401`.
+It answers with Utah's stations. Without the key, it answers `401`. The
+[API contract](api/openapi.yaml) has every path.
 
 ## Clients
 
@@ -73,7 +74,7 @@ GitHub runs it on every pull request, with three more commands that you can also
 | `cmd/api` | The program for the public API. It reads the settings, connects the parts and starts |
 | `cmd/newkey` | A command that creates an API key |
 | `internal/platform` | What any feature needs to run, such as the web server and its settings |
-| `internal/radio` | Live Radio. So far, the rules that clean the list of stations |
+| `internal/radio` | Live Radio: its part of the API, and the rules that clean the list of stations |
 | `internal/checks` | Tests of this repo's own rules, such as which package may use which |
 | `tools` | The version of each development tool |
 | `.github` | What GitHub runs on each pull request, and the automatic updates |

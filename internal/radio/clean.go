@@ -11,20 +11,23 @@ import (
 
 // Station is a station that passed its country's rules.
 type Station struct {
+	ID          string // ours, and permanent. Clean leaves it empty, for the store to set
 	DirectoryID string
 	Name        string
 	Country     string // ISO 3166-1, such as "US"
 	Region      string // ISO 3166-2, such as "US-UT", or empty in a country with no regions
 	StreamURL   string
-	Codec       string
-	BitrateKbps int
+	Codec       string // empty when unknown
+	BitrateKbps int    // 0 when unknown
 	Popularity  int
 }
 
 // Country is a country's code and its own cleanup rules. The rules are functions, so that what is true
 // of one country, such as call signs, stays out of the code that all of them share.
 type Country struct {
-	Code string
+	Code    string
+	Name    string
+	Regions []Region // in the order to show them, or empty in a country with a single list
 
 	// region returns the code of a station's region, or false when it has no recognizable one. It is
 	// nil in a country with no regions, which has one list for the whole country.
@@ -36,6 +39,12 @@ type Country struct {
 	// identities returns what tells a station apart from the others in its region, besides its
 	// address. Two stations that share one are the same station.
 	identities func(DirectoryStation) []string
+}
+
+// Region is a part of a country, such as a US state.
+type Region struct {
+	Code string // ISO 3166-2, such as "US-UT"
+	Name string
 }
 
 // Rule is a step of the cleanup, in the order in which they are applied.
@@ -91,7 +100,7 @@ func Clean(country Country, listed []DirectoryStation) ([]Station, []Decision) {
 			Country:     country.Code,
 			Region:      decision.Region,
 			StreamURL:   decision.Listed.streamURL(),
-			Codec:       decision.Listed.Codec,
+			Codec:       codec(decision.Listed),
 			BitrateKbps: decision.Listed.BitrateKbps,
 			Popularity:  decision.Listed.Clicks,
 		})
@@ -188,6 +197,14 @@ func addressKey(address string) string {
 		}
 	}
 	return strings.ToLower(parsed.Host) + strings.TrimRight(parsed.Path, "/;") + "?" + query.Encode()
+}
+
+// codec is the stream's format, or empty when the directory doesn't know it.
+func codec(station DirectoryStation) string {
+	if station.Codec == "UNKNOWN" {
+		return ""
+	}
+	return station.Codec
 }
 
 // displayName is a station's name with its spacing tidied.

@@ -15,6 +15,8 @@ import (
 	"github.com/toomanyeduardos/rolabox-backend/internal/platform/config"
 	"github.com/toomanyeduardos/rolabox-backend/internal/platform/health"
 	"github.com/toomanyeduardos/rolabox-backend/internal/platform/httpserver"
+	"github.com/toomanyeduardos/rolabox-backend/internal/platform/problem"
+	"github.com/toomanyeduardos/rolabox-backend/internal/radio"
 )
 
 func main() {
@@ -43,21 +45,27 @@ func run(ctx context.Context, logger *slog.Logger) error {
 		return fmt.Errorf("API_CLIENTS: %w. To create a key, run 'make key'", err)
 	}
 
+	stations, err := radio.NewSampleStore()
+	if err != nil {
+		return fmt.Errorf("reading the saved stations: %w", err)
+	}
+
 	var listenConfig net.ListenConfig
 	listener, err := listenConfig.Listen(ctx, "tcp", addr)
 	if err != nil {
 		return err
 	}
 
-	return httpserver.Run(ctx, logger, listener, routes(clients))
+	return httpserver.Run(ctx, logger, listener, routes(clients, radio.NewHandler(logger, stations)))
 }
 
 // openPaths need no API key. Every other path does.
 var openPaths = []string{"/health"}
 
 // routes says which code answers which path.
-func routes(clients *apikey.Clients) http.Handler {
+func routes(clients *apikey.Clients, live *radio.Handler) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", health.Handle)
-	return clients.Require(openPaths, mux)
+	live.Register(mux)
+	return clients.Require(openPaths, problem.Mux(mux))
 }
