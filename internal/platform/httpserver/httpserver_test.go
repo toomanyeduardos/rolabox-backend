@@ -59,7 +59,10 @@ func TestRunFinishesRequestsInProgress(t *testing.T) {
 
 func TestRunLogsRequestsWithoutTheQuery(t *testing.T) {
 	var logs bytes.Buffer
-	notFound := http.HandlerFunc(http.NotFound)
+	notFound := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		httpserver.LogClient(r.Context(), "some-app")
+		http.NotFound(w, r)
+	})
 
 	url, stop, stopped := start(t, &logs, notFound)
 	if _, err := get(t.Context(), url+"/some/path?key=secret"); err != nil {
@@ -78,6 +81,7 @@ func TestRunLogsRequestsWithoutTheQuery(t *testing.T) {
 			Msg    string
 			Method string
 			Path   string
+			Client string
 			Status int
 		}
 		if err := json.Unmarshal([]byte(line), &entry); err != nil {
@@ -86,7 +90,7 @@ func TestRunLogsRequestsWithoutTheQuery(t *testing.T) {
 		if entry.Msg != "request" {
 			continue
 		}
-		if entry.Method != http.MethodGet || entry.Path != "/some/path" || entry.Status != http.StatusNotFound {
+		if entry.Method != http.MethodGet || entry.Path != "/some/path" || entry.Client != "some-app" || entry.Status != http.StatusNotFound {
 			t.Errorf("logged %+v", entry)
 		}
 		return

@@ -1,0 +1,9 @@
+# What `make secrets` looks for: everything that gitleaks knows, and our own API keys.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "rolabox-api-key"
+description = "An API key of this service"
+regex = '''rolabox_[A-Z2-7]{26}'''
+keywords = ["rolabox_"]

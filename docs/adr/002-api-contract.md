@@ -4,6 +4,8 @@
 - **Date:** 2026-12-29
 - **Author:** Eduardo Flores
 - **Reviewers:** AI-assisted review
+- **Revised 2026-12-29:** Rule 4 is now `[enforced]`. BE_INFRA/05 added API keys, and the details of the
+  request limit.
 
 ## Context
 
@@ -71,6 +73,11 @@ except `/health`. A key is never in a URL, because URLs end up in logs.
   keep the old one.
 - A missing, unknown or switched-off key gets the same `401`, which doesn't say which it was.
 - Over its request limit, a client gets a `429`, with the seconds to wait in `Retry-After`.
+- The limit is **for the whole client**, so everyone who uses an app shares it. It protects the bill, and
+  isn't meant to be reached. The service counts requests in memory: each running copy has its own count,
+  so the real limit is multiplied by the number of copies, which hosting keeps small.
+- Without a valid list of clients, the service doesn't start. A deployment with a bad setting then fails,
+  instead of refusing every app.
 
 ### Errors
 
@@ -119,6 +126,9 @@ app can depend on both, so [`api/severity.txt`](../../api/severity.txt) makes th
 - **Our own error format.** A few characters shorter. The standard one is already known by developers and
   tools, and can be extended.
 - **User sign-in instead of keys.** Real protection, but Live Radio works for people without an account.
+- **A limit for each IP address too.** One abuser couldn't use up the whole client's limit. But the service
+  would handle an address for each user, and phones on one mobile network can share one. An app that gets a
+  `429` uses its saved copy, so the harm is small.
 - **Play Integrity from the start,** which proves that a request comes from a genuine copy of the app. It
   ties the API to Android and to Google. It is the next step if a key is abused.
 - **Checking for breaking changes only in review.** They are easy to miss, and can't be undone once an app
@@ -140,7 +150,7 @@ app can depend on both, so [`api/severity.txt`](../../api/severity.txt) makes th
    renamed, given another type or newly required. Until the first app is released, the developer can
    accept a break, with the reason in the pull request.
 3. `[planned: BE_RADIO/02]` Every answer of the service matches the contract.
-4. `[planned: BE_INFRA/05]` Every path needs an API key, except those listed as open. Only `/health` is.
+4. `[enforced]` Every path needs an API key, except those listed as open. Only `/health` is.
 5. `[convention]` A key is never in a URL, a log or this repo, and only its hash is stored.
 6. `[convention]` The contract changes before the code, or in the same pull request.
 7. `[convention]` A feature's paths start with `/v1/<feature>/`.
@@ -155,5 +165,5 @@ app can depend on both, so [`api/severity.txt`](../../api/severity.txt) makes th
 | --- | --- |
 | 1 and 2 | `make contract`, which GitHub runs on every pull request. It compares with the version where the branch left `main` |
 | 3 | A test of each endpoint compares its answers, errors included, with the contract |
-| 4 | A test asks for every path without a key, and expects a `401` |
+| 4 | A test in `cmd/api` asks for every path of the contract without a key, and expects a `401` from all but `/health` |
 | 5 to 11 | Review |
