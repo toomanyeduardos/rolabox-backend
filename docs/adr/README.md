@@ -11,6 +11,7 @@ decision changes.
 | --- | --- | --- |
 | [000](000-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [001](001-go-and-packages.md) | Go, its standard library, and one package per feature | Accepted |
+| [002](002-api-contract.md) | The API contract: versions, API keys, errors and testing | Accepted |
 
 The ADRs still to come, and the stage each is written before, are listed in the design docs for
 [the service](../design/001-backend-service.md#where-decisions-go) and

@@ -1,0 +1,7 @@
+response-optional-property-removed err
+optional-response-header-removed err
+response-property-type-compatible err
+response-property-type-specialized err
+response-required-property-removed-with-deprecation err
+api-path-removed-with-deprecation err
+api-removed-with-deprecation err
